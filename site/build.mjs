@@ -397,3 +397,8 @@ embedRakutenWidgets();
 
 // 画像の転送量を減らす後処理（一覧サムネの差し替え・ヒーローの fetchpriority）。
 await import('./img-cards.mjs');
+
+// 期間限定キャンペーン（content/campaigns.json）。終了済みは出さない。
+// 本文カラムの末尾だけ。左右レールには置かない。
+const { embedCampaigns } = await import('./campaigns.mjs');
+embedCampaigns(path.join(ROOT, 'dist'));

@@ -1,7 +1,8 @@
 # site — 「寸法で選ぶ」（Cloudflare Workers Static Assets）
 
 `content/articles/*.md` を HTML に変換して `dist/` に出し、Cloudflare Workers の
-Static Assets として配信する。**Worker のコードは無く、アセット配信だけ**の構成。
+Static Assets として配信する。Worker（`src/index.js`）は期間限定キャンペーンの
+終了時刻を過ぎた枠を HTML から削るためだけにあり、CSS と画像はアセット配信のまま返す。
 
 ## デプロイは Git 連携で自動（2026-08-24 設定）
 
@@ -361,6 +362,24 @@ CommonMark の flanking ルールは約物（`「」。、`）を punctuation �
 2. **景表法ステマ規制側** — 記事に「PR」「広告」等の表記（`prLabel`）
 
 詳細は `../docs/affiliate-program-facts.md` 第3節・第6節。
+
+## 期間限定キャンペーン
+
+データは `content/campaigns.json`。トップページ（新着記事の下）と記事ページ（関連記事の下）の
+**本文カラム**にだけ出す。左右のレールには置かない。
+
+終了後に残さないための段は4つある。
+
+1. **ビルド** — `endAt` を過ぎたキャンペーンは HTML に出さない
+2. **配信** — `src/index.js` がサーバ時刻で期間外の枠を削る。枠を含む HTML は `Cache-Control: no-store`（エッジに終了後のコピーを残さない）。CSS・画像のキャッシュは変えない
+3. **初期状態** — 枠は `hidden`。スタイルも `[hidden] { display: none !important }`
+4. **ページ内スクリプト** — `start <= 現在時刻 <= end` のときだけ `hidden` を外す。外れたら要素を消す
+
+日時は `2026-12-07T23:59:59+09:00` の形（秒まで、`+09:00`）。`until` と各項目の `note` には、同じ瞬間を「2026年12月7日（月）23:59」のように書く。ずれるとビルドが落ちる。
+
+リンクは `https://www.amazon.co.jp/` で、`tag` は `site.json` の `associateTag`（`sunpou-22`）が1つ。`rel="nofollow sponsored noopener noreferrer"`。価格を書かない項目は `noPrice: true`（円・¥・割引率があるとビルドが落ちる）。
+
+差し替えは `content/campaigns.json` だけを編集してビルドする。全部やめるときは `"campaigns": []`。
 
 ## 設定でわざとそうしている箇所
 
