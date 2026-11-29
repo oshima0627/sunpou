@@ -3,11 +3,29 @@
   "name": "sunpou",
   "compatibility_date": "2026-08-24",
 
-  // Worker のコードは無い（アセット配信のみ）。
-  // 動的なルートが必要になったら "main": "src/index.ts" を足し、
-  // assets.run_worker_first で対象パスだけ Worker に通す。
+  // 静的アセットが本体。Worker は期間限定キャンペーンの終了判定だけ。
+  // HTML の <!--campaign--> をサーバ時刻で削る。CSS・画像はアセット配信のまま。
+  "main": "src/index.js",
   "assets": {
     "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": [
+      "/*",
+      "!/img/*",
+      "!/*.css",
+      "!/*.js",
+      "!/*.svg",
+      "!/*.png",
+      "!/*.jpg",
+      "!/*.jpeg",
+      "!/*.webp",
+      "!/*.gif",
+      "!/*.ico",
+      "!/*.xml",
+      "!/*.txt",
+      "!/*.json",
+      "!/*.map"
+    ],
 
     // 404 は dist/404.html を返す。SPA ではないので
     // "single-page-application" にしてはいけない（存在しないURLが200を返し、

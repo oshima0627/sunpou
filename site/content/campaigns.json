@@ -1,0 +1,38 @@
+{
+  "//": "期間限定の Amazon キャンペーン。終了日時を過ぎたものはビルドが出力しない。配信 Worker がサーバ時刻で枠を削り、ページは初期 hidden のまま、期限内だけスクリプトが表示する。日時は ISO 8601 の +09:00。キャンペーンの出し入れはこのファイルだけを編集する。空にしたいときは campaigns を [] にする。",
+  "campaigns": [
+    {
+      "//startAt": "表示開始。公式URLの ref（BFCM26_11201207）が 11/20 を指す。告知文との照合は未検証。画面に出す終了日時は until / 各 note。",
+      "id": "kindle-bfcm-2026",
+      "startAt": "2026-11-20T00:00:00+09:00",
+      "endAt": "2026-12-07T23:59:59+09:00",
+      "badge": "PR",
+      "kicker": "期間限定",
+      "title": "Kindle の期間限定のご案内",
+      "until": "2026年12月7日（月）23:59まで",
+      "items": [
+        {
+          "label": "Kindle+（旧Kindle Unlimited）最初の3か月99円",
+          "href": "https://www.amazon.co.jp/kindle-dbs/hz/subscribe/ku/ref=abptr_tw_s_ajpk_jp_kuhve_BFCM26_11201207?tag=sunpou-22",
+          "note": "2026年12月7日（月）23:59まで。通常月額980円・自動更新。対象かどうかはログイン後の登録画面により異なります。"
+        },
+        {
+          "label": "Kindle本ブラックフライデーセール 最大80%OFF",
+          "href": "https://www.amazon.co.jp/amz-books/book-deals/?_encoding=UTF8&node=224494087051&tag=sunpou-22",
+          "note": "2026年12月7日（月）23:59まで。"
+        },
+        {
+          "label": "Kindle本 50%ポイント還元",
+          "href": "https://www.amazon.co.jp/amz-books/book-deals/?_encoding=UTF8&node=224493902051&tag=sunpou-22",
+          "note": "2026年12月7日（月）23:59まで。"
+        },
+        {
+          "label": "Kindle端末セール（事前公開・セール会場）",
+          "href": "https://www.amazon.co.jp/b?node=203868063051&tag=sunpou-22",
+          "note": "2026年12月7日（月）23:59まで。価格は変動するため、金額は公式のセール会場で確認してください。",
+          "noPrice": true
+        }
+      ]
+    }
+  ]
+}
