@@ -165,6 +165,7 @@ lead: 奥行738mm。想定通路800mmなら余り62mm
 - [冷蔵庫の設置スペース左右・上方あきと扉の横張り出し](/fridge/side-top-clearance-door-swing/)
 - [冷蔵庫の置き場所は幅700mm・奥行650mmに入る？（型番の判定）](/fridge/niche-width-depth-fit/)
 - [買い替えで幅・奥行・高さは何mm変わるか](/fridge/replace-outer-delta/)
+- [吊戸棚下1800／1850／1900mmに最小設置高さが入るか](/fridge/upper-height-limit-fit/)
 
 ## この記事で扱っていないこと
 

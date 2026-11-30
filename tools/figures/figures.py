@@ -1786,6 +1786,39 @@ def portable_power_foot_gap_eyecatch(f):
     f.footer("535の余りは2mm。DELTA 3は12mm出ます。")
 
 
+UPPER_BARS = [
+    # 呼び, 最小設置高さ, 吊戸棚下1800mmに入るか
+    ("SJ-MF43R", 1800, True),
+    ("NR-C28BC3", 1800, True),
+    ("SJ-PW37R", 1805, False),
+    ("NR-F55WX3", 1868, False),
+    ("SJ-MF61R", 1885, False),
+    ("NR-C37WS2", 1900, False),
+]
+
+
+def fridge_upper_height_limit_fit_eyecatch(f):
+    """上方すき間を含む最小設置高さで、吊戸棚下1800mmに入るのは4機種。"""
+    f.header("1800mmに入るのは4機種",
+             "5mm出るのはSJ-PW37R。1900mmは11機種",
+             key="4", key_label="1800mmに入る", key_unit="機種")
+
+    x0, origin, sc, top, rh = 430, 1760, 3.3, 188, 58
+    mark = x0 + (1800 - origin) * sc
+    ys = f.rows(len(UPPER_BARS), top=top, rh=rh, highlight=2)
+    f.rect(mark, top - 6, 2, len(UPPER_BARS) * rh - 8, WARN)
+    f.text(mark - 36, top - 22, 110, 18, "1800mm", 12, WARN, bold=True)
+    for (name, height, ok), y in zip(UPPER_BARS, ys):
+        c1, c2 = (NAVY2, NAVY) if ok else (PALE2, PALE)
+        bw = (height - origin) * sc
+        f.bar(x0, y + 18, bw, 18, c1, c2, NAVY, 2, radius=0.3)
+        f.text(58, y + 12, 350, 28, name, 16, INK, bold=True)
+        tail = f"{height}mm" if ok else f"{height}mm 出る"
+        f.text(x0 + bw + 8, y + 10, 200, 28, tail, 16, NAVY, bold=True)
+
+    f.footer("棒は最小設置高さ。1303mmと1453mmも1800mmに入ります。")
+
+
 def washer_drum_foot_inner_640_eyecatch(f):
     """内寸640mmから脚の幅を引いた余り。最小は56mm。11行とも幅は入る。"""
     f.header("幅の最小余りは56mm",
@@ -1803,6 +1836,7 @@ def washer_drum_foot_inner_640_eyecatch(f):
 
 
 ORDER = [
+    "fridge-upper-height-limit-fit-eyecatch",
     "portable-power-foot-gap-eyecatch",
     "washer-drum-foot-inner-640-eyecatch",
     "fire-pit-wood-length-fit-eyecatch",
@@ -1868,6 +1902,7 @@ ORDER = [
 ]
 
 FIGURES = {
+    "fridge-upper-height-limit-fit-eyecatch": fridge_upper_height_limit_fit_eyecatch,
     "portable-power-foot-gap-eyecatch": portable_power_foot_gap_eyecatch,
     "washer-drum-foot-inner-640-eyecatch": washer_drum_foot_inner_640_eyecatch,
     "fire-pit-wood-length-fit-eyecatch": fire_pit_wood_length_fit_eyecatch,

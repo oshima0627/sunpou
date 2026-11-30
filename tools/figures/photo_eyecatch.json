@@ -1,4 +1,17 @@
 {
+ "fridge-upper-height-limit-fit": {
+  "kicker": "冷蔵庫の吊戸棚下",
+  "lines": [
+   "1800mmに入るのは",
+   "4機種"
+  ],
+  "band": [
+   0,
+   400,
+   620,
+   610
+  ]
+ },
  "washer-drum-foot-inner-640": {
   "kicker": "ドラムの脚",
   "lines": [

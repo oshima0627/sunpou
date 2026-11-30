@@ -134,6 +134,7 @@ NR-F55HY2 のプレス本文は、従来品 NR-F53HX1 と「同じ設置寸法�
 - [冷蔵庫の置き場所は幅700mm・奥行650mmに入るか](/fridge/niche-width-depth-fit/)
 - [据付必要奥行とドア開放時の奥行](/fridge/install-clearance-outer-dims/)
 - [左右・上方のあきと扉の横張り出し](/fridge/side-top-clearance-door-swing/)
+- [吊戸棚下1800／1850／1900mmに最小設置高さが入るか](/fridge/upper-height-limit-fit/)
 - [搬入経路は通路80cm／90cmに通るか](/fridge/delivery-path-fit/)
 
 ## この記事で扱っていないこと

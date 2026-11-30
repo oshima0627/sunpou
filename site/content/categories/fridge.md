@@ -4,6 +4,16 @@
 
 <div class="topic-stack">
   <section class="topic">
+    <span class="topic__label">吊戸棚下</span>
+    <h2 class="topic__title">上方すき間を足すと、1800mmに入るのは4機種。5mm出るのは1機種</h2>
+    <ul class="topic__points">
+      <li><strong>1800mmに入るのは4機種。</strong> ぴったりは SJ-MF43R と NR-C28BC3 の1800mm</li>
+      <li><strong>1755mmの SJ-PW37R は1805mmで、5mm出る。</strong> 1850mmなら入る</li>
+      <li><strong>1850mmにいちばん近い大型は NR-F55WX3 の1868mm。</strong> 18mm出る。1900mmなら表の11機種は全部入る</li>
+    </ul>
+    <a class="topic__cta" href="/fridge/upper-height-limit-fit/">吊戸棚下の高さで型番を判定する記事を読む</a>
+  </section>
+  <section class="topic">
     <span class="topic__label">買い替え</span>
     <h2 class="topic__title">従来品5組は幅の差0mm。旧型の外形に入るのは0組</h2>
     <ul class="topic__points">
