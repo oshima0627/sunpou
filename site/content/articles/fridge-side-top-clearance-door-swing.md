@@ -158,6 +158,7 @@ lead: 幅685で最小695。扉の右側は269mm
 - [冷蔵庫の設置スペース奥行（据付必要奥行・ドア開放）](/fridge/install-clearance-outer-dims/)
 - [冷蔵庫の置き場所は幅700mm・奥行650mmに入る？（型番の判定）](/fridge/niche-width-depth-fit/)
 - [買い替えで幅・奥行・高さは何mm変わるか](/fridge/replace-outer-delta/)
+- [吊戸棚下1800／1850／1900mmに最小設置高さが入るか](/fridge/upper-height-limit-fit/)
 
 ## この記事で扱っていないこと
 
