@@ -33,6 +33,41 @@
           "noPrice": true
         }
       ]
+    },
+    {
+      "//startAt": "受付開始。2026-11-30 に https://www.audible.co.jp/ep/BlackFriday_2026_TC の本文で確認（2026年11月17日10時00分）。",
+      "id": "audible-premium-2026",
+      "startAt": "2026-11-17T10:00:00+09:00",
+      "endAt": "2026-12-23T23:59:59+09:00",
+      "badge": "PR",
+      "kicker": "期間限定",
+      "title": "Audible の期間限定のご案内",
+      "until": "2026年12月23日（水）23:59まで",
+      "items": [
+        {
+          "label": "Audibleプレミアムプラン 最初の3か月月額99円（500円分のギフトカード付き）",
+          "href": "https://www.amazon.co.jp/b/ref=adbl_JP_as_0068?ie=UTF8&node=5816607051&tag=sunpou-22",
+          "note": "2026年12月23日（水）23:59まで。4か月目から月額1,500円の自動更新。500円分のAmazonギフトカード付き（月会費には使えません）。30日間無料体験とは併用できません。対象になるかは、キャンペーンが表示された申込画面によります。"
+        }
+      ]
+    },
+    {
+      "//startAt": "開始日時は公式ページに無かった。画面には出さない。枠を出すための値で、キャンペーン開始の公表ではない（未検証）。",
+      "//endAt": "公式は「1/11まで」（年も時刻も無し）。https://www.amazon.co.jp/music/unlimited/ と /music/i/unlimited-offer-terms を 2026-11-30 に取得。年と時刻は依頼どおり 2027-01-11T23:59:59+09:00。",
+      "id": "music-unlimited-2026",
+      "startAt": "2026-11-01T00:00:00+09:00",
+      "endAt": "2027-01-11T23:59:59+09:00",
+      "badge": "PR",
+      "kicker": "期間限定",
+      "title": "Amazon Music Unlimited の期間限定のご案内",
+      "until": "2027年1月11日（月）23:59まで",
+      "items": [
+        {
+          "label": "Amazon Music Unlimited 個人プラン 最初の3か月0円",
+          "href": "https://www.amazon.co.jp/music/unlimited/?tag=sunpou-22",
+          "note": "2027年1月11日（月）23:59まで。新規会員登録のみ。終了後は月額1,180円（プライム会員は月額1,080円、税込）の自動更新。"
+        }
+      ]
     }
   ]
 }

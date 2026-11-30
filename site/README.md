@@ -370,6 +370,8 @@ CommonMark の flanking ルールは約物（`「」。、`）を punctuation �
 
 終了後に残さないための段は4つある。
 
+配列のキャンペーンは別々の枠になり、`endAt` を過ぎたものだけが消える。全部終わると枠ごと消える。
+
 1. **ビルド** — `endAt` を過ぎたキャンペーンは HTML に出さない
 2. **配信** — `src/index.js` がサーバ時刻で期間外の枠を削る。枠を含む HTML は `Cache-Control: no-store`（エッジに終了後のコピーを残さない）。CSS・画像のキャッシュは変えない
 3. **初期状態** — 枠は `hidden`。スタイルも `[hidden] { display: none !important }`

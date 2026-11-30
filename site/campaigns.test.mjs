@@ -10,7 +10,6 @@ const raw = JSON.parse(fs.readFileSync(path.join(ROOT, 'content/campaigns.json')
 const site = JSON.parse(fs.readFileSync(path.join(ROOT, 'content/site.json'), 'utf8'));
 const END = '2026-12-07T23:59:59+09:00';
 const END_MS = Date.parse(END);
-const MIDNIGHT = Date.parse('2026-12-08T00:00:00+09:00');
 const DURING = Date.parse('2026-11-29T12:00:00+09:00');
 
 const URLS = [
@@ -20,9 +19,9 @@ const URLS = [
   'https://www.amazon.co.jp/b?node=203868063051&tag=sunpou-22',
 ];
 
-test('本番データは4件・tag=sunpou-22・終了表記・価格の制約を満たす', () => {
+test('本番データはKindle4件にAudibleとMusicを足し、tagと条件を満たす', () => {
   const campaigns = loadCampaigns(raw, site.associateTag);
-  assert.equal(campaigns.length, 1);
+  assert.equal(campaigns.length, 3);
   const c = campaigns[0];
   assert.equal(c.id, 'kindle-bfcm-2026');
   assert.equal(c.endAt, END);
@@ -46,6 +45,18 @@ test('本番データは4件・tag=sunpou-22・終了表記・価格の制約を
   assert.equal(fragment.includes('事前公開・セール会場'), true);
   assert.equal(fragment.includes('価格は変動するため'), true);
   assert.equal(fragment.includes('誰でも'), false);
+  const audible = campaigns.find((x) => x.id === 'audible-premium-2026');
+  const music = campaigns.find((x) => x.id === 'music-unlimited-2026');
+  assert.equal(audible.endAt, '2026-12-23T23:59:59+09:00');
+  assert.equal(music.endAt, '2027-01-11T23:59:59+09:00');
+  assert.equal(audible.items[0].href, 'https://www.amazon.co.jp/b/ref=adbl_JP_as_0068?ie=UTF8&node=5816607051&tag=sunpou-22');
+  assert.equal(music.items[0].href, 'https://www.amazon.co.jp/music/unlimited/?tag=sunpou-22');
+  assert.equal(fragment.includes('30日間無料体験とは併用できません'), true);
+  assert.equal(fragment.includes('月額1,500円の自動更新'), true);
+  assert.equal(fragment.includes('新規会員登録のみ'), true);
+  assert.equal(fragment.includes('月額1,180円（プライム会員は月額1,080円、税込）の自動更新'), true);
+  assert.equal(fragment.includes('Audible の期間限定のご案内'), true);
+  assert.equal(fragment.includes('Amazon Music Unlimited の期間限定のご案内'), true);
   const device = fragment.slice(fragment.indexOf('203868063051'));
   const deviceItem = device.slice(0, device.indexOf('</li>') + 5);
   assert.equal(/[¥￥円]/.test(deviceItem), false);
@@ -56,28 +67,62 @@ test('本番データは4件・tag=sunpou-22・終了表記・価格の制約を
   assert.equal(fragment.includes('.campaign[hidden]{display:none !important}'), true);
 });
 
-test('終了直前は出し、2026-12-08 00:00:00 JST 以降のビルドは空', () => {
+test('キャンペーンごとに終わり、全部終わると枠ごと消える', () => {
   const campaigns = loadCampaigns(raw, site.associateTag);
-  const atEnd = renderCampaignFragment(campaigns, END_MS);
-  assert.equal(atEnd.includes('data-campaign="kindle-bfcm-2026"'), true);
+  const during = renderCampaignFragment(campaigns, DURING);
+  const dec8 = Date.parse('2026-12-08T00:00:00+09:00');
+  const dec23 = Date.parse('2026-12-23T23:59:59+09:00');
+  const dec24 = Date.parse('2026-12-24T00:00:00+09:00');
+  const jan11 = Date.parse('2027-01-11T23:59:59+09:00');
+  const jan12 = Date.parse('2027-01-12T00:00:00+09:00');
+
   assert.equal(inWindow(campaigns[0].startAt, campaigns[0].endAt, END_MS), true);
-  const after = renderCampaignFragment(campaigns, MIDNIGHT);
-  assert.equal(after, '');
-  assert.equal(inWindow(campaigns[0].startAt, campaigns[0].endAt, MIDNIGHT), false);
-  const stripped = applyCampaignWindow(`<main>${atEnd}</main>`, MIDNIGHT);
-  assert.equal(stripped.includes('kindle'), false);
-  assert.equal(stripped.includes('99円'), false);
-  assert.equal(stripped.includes('sunpou-22'), false);
+  const atKindleEnd = applyCampaignWindow(`<main>${during}</main>`, END_MS);
+  assert.equal(atKindleEnd.includes('kindle-bfcm-2026'), true);
+  assert.equal(atKindleEnd.includes('audible-premium-2026'), true);
+  assert.equal(atKindleEnd.includes('music-unlimited-2026'), true);
+
+  const afterKindle = applyCampaignWindow(`<main>${during}</main>`, dec8);
+  assert.equal(afterKindle.includes('kindle-bfcm-2026'), false);
+  assert.equal(afterKindle.includes('最大80%OFF'), false);
+  assert.equal(afterKindle.includes('audible-premium-2026'), true);
+  assert.equal(afterKindle.includes('music-unlimited-2026'), true);
+  assert.equal(afterKindle.includes('<!--campaign-->'), true);
+  const builtDec8 = renderCampaignFragment(campaigns, dec8);
+  assert.equal(builtDec8.includes('kindle-bfcm-2026'), false);
+  assert.equal(builtDec8.includes('audible-premium-2026'), true);
+
+  const atAudibleEnd = applyCampaignWindow(`<main>${during}</main>`, dec23);
+  assert.equal(atAudibleEnd.includes('audible-premium-2026'), true);
+  assert.equal(atAudibleEnd.includes('kindle-bfcm-2026'), false);
+  const afterAudible = applyCampaignWindow(`<main>${during}</main>`, dec24);
+  assert.equal(afterAudible.includes('audible-premium-2026'), false);
+  assert.equal(afterAudible.includes('30日間無料体験'), false);
+  assert.equal(afterAudible.includes('music-unlimited-2026'), true);
+  const builtDec24 = renderCampaignFragment(campaigns, dec24);
+  assert.equal(builtDec24.includes('audible-premium-2026'), false);
+  assert.equal(builtDec24.includes('music-unlimited-2026'), true);
+
+  const atMusicEnd = applyCampaignWindow(`<main>${during}</main>`, jan11);
+  assert.equal(atMusicEnd.includes('music-unlimited-2026'), true);
+  const afterAll = applyCampaignWindow(`<main>${during}</main>`, jan12);
+  assert.equal(afterAll.includes('<!--campaign-->'), false);
+  assert.equal(afterAll.includes('data-campaign'), false);
+  assert.equal(afterAll.includes('data-campaign-style'), false);
+  assert.equal(afterAll.includes('data-campaign-clock'), false);
+  assert.equal(afterAll.includes('sunpou-22'), false);
+  assert.equal(renderCampaignFragment(campaigns, jan12), '');
 });
 
-test('開始前のビルドには残るが、配信とクライアント判定では出さない', () => {
+test('開始前のビルドには残るが、配信ではそのキャンペーンだけ出さない', () => {
   const campaigns = loadCampaigns(raw, site.associateTag);
   const before = Date.parse('2026-11-19T23:59:59+09:00');
   const fragment = renderCampaignFragment(campaigns, before);
   assert.equal(fragment.includes('kindle-bfcm-2026'), true);
   assert.equal(inWindow(campaigns[0].startAt, campaigns[0].endAt, before), false);
   const served = applyCampaignWindow(`<main>${fragment}</main>`, before);
-  assert.equal(served.includes('data-campaign'), false);
+  assert.equal(served.includes('kindle-bfcm-2026'), false);
+  assert.equal(served.includes('audible-premium-2026'), true);
 });
 
 test('別タグや価格つき端末セールはビルドが落とす', () => {
