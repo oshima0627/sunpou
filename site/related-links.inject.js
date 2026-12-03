@@ -13,12 +13,13 @@
 
 // 近いカテゴリ（近い順）。ここに無いカテゴリは従来どおり新着で埋める。
 const RELATED_CATEGORIES = {
-  coolerbox: ['cassette-konro', 'tent', 'camp-chair', 'fire-pit', 'portable-power'],
-  'cassette-konro': ['coolerbox', 'tent', 'camp-chair', 'fire-pit', 'portable-power'],
-  tent: ['coolerbox', 'cassette-konro', 'camp-chair', 'fire-pit', 'portable-power'],
-  'camp-chair': ['tent', 'coolerbox', 'cassette-konro', 'fire-pit', 'portable-power'],
-  'fire-pit': ['tent', 'camp-chair', 'coolerbox', 'cassette-konro', 'portable-power'],
-  'portable-power': ['tent', 'camp-chair', 'fire-pit', 'coolerbox', 'cassette-konro'],
+  coolerbox: ['cassette-konro', 'tent', 'camp-chair', 'fire-pit', 'portable-power', 'carry-wagon'],
+  'cassette-konro': ['coolerbox', 'tent', 'camp-chair', 'fire-pit', 'portable-power', 'carry-wagon'],
+  tent: ['coolerbox', 'cassette-konro', 'camp-chair', 'fire-pit', 'portable-power', 'carry-wagon'],
+  'camp-chair': ['tent', 'coolerbox', 'cassette-konro', 'fire-pit', 'portable-power', 'carry-wagon'],
+  'fire-pit': ['tent', 'camp-chair', 'coolerbox', 'cassette-konro', 'portable-power', 'carry-wagon'],
+  'portable-power': ['tent', 'camp-chair', 'fire-pit', 'coolerbox', 'cassette-konro', 'carry-wagon'],
+  'carry-wagon': ['tent', 'camp-chair', 'fire-pit', 'portable-power', 'coolerbox', 'cassette-konro'],
   'cabin-bag': ['tire-chain'],
   'tire-chain': ['cabin-bag'],
   washer: ['fridge', 'dishwasher'],
