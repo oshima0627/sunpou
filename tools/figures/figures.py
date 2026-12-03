@@ -1797,6 +1797,39 @@ UPPER_BARS = [
 ]
 
 
+WAGON_BARS = [
+    # 呼び, 収納の最長辺mm, ヤリスの630mm以下なら True
+    ("qc-cw80", 540, True),
+    ("ROSY", 550, True),
+    ("ペリー", 600, True),
+    ("NX", 620, True),
+    ("コンパクト", 620, True),
+    ("テスリン", 640, False),
+]
+
+
+def carry_wagon_fold_cargo_bed_fit_eyecatch(f):
+    """収納の最長辺がヤリスの630mm以下なのは5機種。次の640mmは10mm出る。"""
+    f.header("630mm以下は5機種",
+             "折りたたみの最長辺。640mmは10mm出る",
+             key="5", key_label="ヤリス以下", key_unit="機種")
+
+    x0, origin, sc, top, rh = 420, 500, 2.15, 188, 56
+    mark = x0 + (630 - origin) * sc
+    ys = f.rows(len(WAGON_BARS), top=top, rh=rh, highlight=5)
+    f.rect(mark, top - 4, 2, len(WAGON_BARS) * rh - 10, WARN)
+    f.text(mark - 36, top - 20, 100, 16, "630mm", 12, WARN, bold=True)
+    for (name, n, ok), y in zip(WAGON_BARS, ys):
+        c1, c2 = (NAVY2, NAVY) if ok else (WARNB, WARN)
+        bw = (n - origin) * sc
+        f.bar(x0, y + 16, bw, 20, c1, c2, NAVY, 2, radius=0.3)
+        f.text(64, y + 12, 340, 28, name, 18, INK, bold=True)
+        tail = f"{n}mm" if ok else f"{n}mm 出る"
+        f.text(x0 + bw + 8, y + 12, 170, 28, tail, 16, NAVY, bold=True)
+
+    f.footer("棒は収納の最長辺です。640mmは10mm出ます。")
+
+
 def fridge_upper_height_limit_fit_eyecatch(f):
     """上方すき間を含む最小設置高さで、吊戸棚下1800mmに入るのは4機種。"""
     f.header("1800mmに入るのは4機種",
@@ -1836,6 +1869,7 @@ def washer_drum_foot_inner_640_eyecatch(f):
 
 
 ORDER = [
+    "carry-wagon-fold-cargo-bed-fit-eyecatch",
     "fridge-upper-height-limit-fit-eyecatch",
     "portable-power-foot-gap-eyecatch",
     "washer-drum-foot-inner-640-eyecatch",
@@ -1902,6 +1936,7 @@ ORDER = [
 ]
 
 FIGURES = {
+    "carry-wagon-fold-cargo-bed-fit-eyecatch": carry_wagon_fold_cargo_bed_fit_eyecatch,
     "fridge-upper-height-limit-fit-eyecatch": fridge_upper_height_limit_fit_eyecatch,
     "portable-power-foot-gap-eyecatch": portable_power_foot_gap_eyecatch,
     "washer-drum-foot-inner-640-eyecatch": washer_drum_foot_inner_640_eyecatch,
