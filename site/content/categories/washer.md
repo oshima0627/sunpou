@@ -1,8 +1,18 @@
 # 洗濯機を防水パン・フタの高さ・ドアの前方スペースで選ぶ
 
-ドラム式・縦型洗濯機の通販ページでは容量kgや乾燥方式が中心ですが、<strong>置き場の内のりに収まるかは閉めた外形奥行、家の防水パンに置けるかは奥行内寸、上の棚に当たるかはフタ全開時の高さ、ドラム式のドアが前の壁や洗面台に当たるかはドア開け時の奥行、かさ上げ後に棚へ当たるかは閉じた全高に公式の上がりを足した数字で決まります。</strong>
+ドラム式・縦型洗濯機の通販ページでは容量kgや乾燥方式が中心ですが、<strong>置き場の内のりに収まるかは閉めた外形奥行、家の防水パンに置けるかは奥行内寸、上の棚に当たるかはフタ全開時の高さ、ドラム式のドアが前の壁や洗面台に当たるかはドア開け時の奥行、かさ上げ後に棚へ当たるかは閉じた全高に公式の上がりを足した数字、室内のドアを通るかはホースを含む外形幅で決まります。</strong>
 
 <div class="topic-stack">
+  <section class="topic">
+    <span class="topic__label">ドアの開口</span>
+    <h2 class="topic__title">開口600mmは外形幅で0機種。650mmなら10機種、余り5mmがいちばん小さい</h2>
+    <ul class="topic__points">
+      <li><strong>ホースを含む外形幅は630〜645mm。</strong> 開口600mmには10機種とも出て、いちばん近い不足は30mm</li>
+      <li><strong>開口650mmには10機種とも入る。</strong> 余り5mmなのは東芝 TW-127XP5L の645mm</li>
+      <li><strong>仕様のボディ幅・本体幅なら、600mmに入るのは9機種。</strong> 4mm出るのは NA-LX129FL だけ</li>
+    </ul>
+    <a class="topic__cta" href="/washer/door-opening-width-fit/">開口幅と外形幅の記事を読む</a>
+  </section>
   <section class="topic">
     <span class="topic__label">脚と内寸640</span>
     <h2 class="topic__title">内寸640mm角なら、脚の幅は11行とも入る。最小余りは56mm</h2>
