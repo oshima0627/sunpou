@@ -1868,7 +1868,39 @@ def washer_drum_foot_inner_640_eyecatch(f):
     f.footer("棒は内寸640mmから、公表の幅を引いた余りです。")
 
 
+DOOR_WIDTH_BARS = [
+    # 製品, ホースを含む外形幅, 600mmに対する不足
+    ("BD-STX130M", 630, 30),
+    ("BD-SV120M", 638, 38),
+    ("NA-SD10UBL", 639, 39),
+    ("ES-7S2", 640, 40),
+    ("TW-127XP5L", 645, 45),
+]
+
+
+def washer_door_opening_width_fit_eyecatch(f):
+    """ホースを含む外形幅は、開口600mmに10機種とも出る。不足は30〜45mm。"""
+    f.header("開口600mmは0機種",
+             "外形幅。650mmなら10機種",
+             key="0", key_label="600mmに入る", key_unit="機種")
+
+    x0, sc, top, rh = 500, 7, 188, 68
+    mark = x0 + 50 * sc
+    ys = f.rows(len(DOOR_WIDTH_BARS), top=top, rh=rh, highlight=0)
+    f.rect(mark, top - 8, 2, len(DOOR_WIDTH_BARS) * rh - 10, WARN)
+    f.text(mark - 28, top - 26, 90, 18, "650mm", 12, WARN, bold=True)
+    f.text(x0 - 8, top - 26, 80, 18, "600mm", 12, MUTE, bold=True)
+    for (name, width, over), y in zip(DOOR_WIDTH_BARS, ys):
+        bw = over * sc
+        f.bar(x0, y + 22, bw, 20, PALE2, PALE, NAVY, 2, radius=0.3)
+        f.text(58, y + 6, 420, 24, name, 16, INK, bold=True)
+        f.text(58, y + 32, 420, 20, f"{width}mm・{over}mm出る", 14, MUTE)
+
+    f.footer("棒は600mmを超えた外形幅です。右の線は650mm。")
+
+
 ORDER = [
+    "washer-door-opening-width-fit-eyecatch",
     "carry-wagon-fold-cargo-bed-fit-eyecatch",
     "fridge-upper-height-limit-fit-eyecatch",
     "portable-power-foot-gap-eyecatch",
@@ -1936,6 +1968,7 @@ ORDER = [
 ]
 
 FIGURES = {
+    "washer-door-opening-width-fit-eyecatch": washer_door_opening_width_fit_eyecatch,
     "carry-wagon-fold-cargo-bed-fit-eyecatch": carry_wagon_fold_cargo_bed_fit_eyecatch,
     "fridge-upper-height-limit-fit-eyecatch": fridge_upper_height_limit_fit_eyecatch,
     "portable-power-foot-gap-eyecatch": portable_power_foot_gap_eyecatch,

@@ -1,4 +1,17 @@
 {
+ "washer-door-opening-width-fit": {
+  "kicker": "ドラムの搬入",
+  "lines": [
+   "開口600mmは",
+   "0機種"
+  ],
+  "band": [
+   24,
+   390,
+   520,
+   600
+  ]
+ },
  "fridge-upper-height-limit-fit": {
   "kicker": "冷蔵庫の吊戸棚下",
   "lines": [
