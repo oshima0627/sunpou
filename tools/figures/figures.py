@@ -1899,7 +1899,34 @@ def washer_door_opening_width_fit_eyecatch(f):
     f.footer("棒は600mmを超えた外形幅です。右の線は650mm。")
 
 
+BAG_BARS = [
+    # 呼び, 身長180cmが上限を超えたcm
+    ("1172", 15),
+    ("380DX短", 13),
+    ("310DX短", 13),
+    ("ZZZ", 2),
+    ("スクエア", 2),
+]
+
+
+def sleeping_bag_height_limit_fit_eyecatch(f):
+    """身長180cmで対応上限を超えるのは5行。いちばん近い不足は2cm。"""
+    f.header("180cmで出るのは5行",
+             "不足2cmは2行。13cmのショートは2行",
+             key="5", key_label="180cmで出る", key_unit="行")
+
+    x0, sc, top, rh = 400, 24, 172, 74
+    ys = f.rows(len(BAG_BARS), top=top, rh=rh, highlight=3)
+    for (name, n), y in zip(BAG_BARS, ys):
+        f.bar(x0, y + 22, n * sc, 22, WARNB, WARN, NAVY, 2, radius=0.3)
+        f.text(64, y + 16, 320, 28, name, 18, INK, bold=True)
+        f.text(x0 + n * sc + 12, y + 16, 160, 28, f"{n}cm", 18, NAVY, bold=True)
+
+    f.footer("棒は身長180cmが上限を超えた長さです。")
+
+
 ORDER = [
+    "sleeping-bag-height-limit-fit-eyecatch",
     "washer-door-opening-width-fit-eyecatch",
     "carry-wagon-fold-cargo-bed-fit-eyecatch",
     "fridge-upper-height-limit-fit-eyecatch",
@@ -1968,6 +1995,7 @@ ORDER = [
 ]
 
 FIGURES = {
+    "sleeping-bag-height-limit-fit-eyecatch": sleeping_bag_height_limit_fit_eyecatch,
     "washer-door-opening-width-fit-eyecatch": washer_door_opening_width_fit_eyecatch,
     "carry-wagon-fold-cargo-bed-fit-eyecatch": carry_wagon_fold_cargo_bed_fit_eyecatch,
     "fridge-upper-height-limit-fit-eyecatch": fridge_upper_height_limit_fit_eyecatch,
