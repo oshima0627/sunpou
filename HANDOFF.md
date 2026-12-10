@@ -1,6 +1,6 @@
 # HANDOFF
 
-最終更新: **2026-12-07**（記事53。最新は記事52 `/washer/door-opening-width-fit/`。§2の測定は 2026-09-07 のまま。成長台帳のベースラインは 2026-10-28。⚠️ **測定そのものは古い**）（このファイルだけ読めば再開できる状態を保つ。**継ぎ足さず書き直す。履歴は git log。**）
+最終更新: **2026-12-10**（記事54。最新は記事53 `/sleeping-bag/height-limit-fit/`。§2の測定は 2026-09-07 のまま。成長台帳のベースラインは 2026-10-28。⚠️ **測定そのものは古い**）（このファイルだけ読めば再開できる状態を保つ。**継ぎ足さず書き直す。履歴は git log。**）
 
 ---
 
@@ -14,7 +14,7 @@ Amazon の商品比較サイト「**寸法帳**」（旧称「寸法で選ぶ」
 | 公開URL | **https://sunpou.nexeed-lab.com/** |
 | リポジトリ | `github.com/oshima0627/sunpou`（**`main` が本番**。push すると Cloudflare Workers Builds がデプロイ） |
 | ソース | `site/`（Root directory は `/site`） |
-| 記事 | **53本**。最新は **記事52 `/washer/door-opening-width-fit/`（2026-12-07）** → `docs/article-52-washer-door-opening-width-fit.md`。ドラム10機種のホースを含む外形幅を、開口600／650／700mmで判定。600mmは0機種（不足30〜45mm）。650mmは10機種、余り5mmは TW-127XP5L。ボディ幅・本体幅なら600mmは9機種で、4mm出るのは NA-LX129FL。ドア前方・冷蔵庫の買い替え差・棚下の縦型は既存と重なるので不採用。検索ボリュームは未取得（仮説）。Amazon直リンクは NA-SD10UBL-W（B0FN766CTN）と NA-LX129FL-W（B0HFYXTSLX）。`afbody: none`。検算は `tools/check-article-52.py`。直前は記事51 `/carry-wagon/fold-cargo-bed-fit/` |
+| 記事 | **54本**。最新は **記事53 `/sleeping-bag/height-limit-fit/`（2026-12-10）** → `docs/article-53-sleeping-bag-height-limit-fit.md`。寝袋13行の全長と対応上限。身長180cmで出るのは5行（不足2cmは全長210cm・上限178cm）。170cmで出るのは3行。160cmが範囲外なのは1468の1行。余りは23〜44cm。テントの床とマット、チェアとテーブル、クーラーの本数は既存と重なるので不採用。検索ボリュームは未取得（仮説）。Amazon直リンクは未掲載。`afbody: none`。`bounty: outdoor`。検算は `tools/check-article-53.py`。直前は記事52 `/washer/door-opening-width-fit/` |
 | 運営者 | 大島 直孝 / info@nexeed-lab.com |
 | X | **@sunpou_lab**（予約は 2026-09-18 まで。当時フォロワー0） |
 
@@ -24,7 +24,7 @@ Amazon の商品比較サイト「**寸法帳**」（旧称「寸法で選ぶ」
 
 | id | 終了 | リンク |
 |---|---|---|
-| `kindle-bfcm-2026` | **2026-12-07T23:59:59+09:00** | Kindle 4件。`tag=sunpou-22` |
+| `kindle-bfcm-2026` | **2026-12-07T23:59:59+09:00** | 2026-12-10時点では終了時刻を過ぎている。表示はサイト側が落とす |
 | `audible-premium-2026` | **2026-12-23T23:59:59+09:00** | Audible の Amazon URL |
 | `music-unlimited-2026` | **2027-01-11T23:59:59+09:00** | `https://www.amazon.co.jp/music/unlimited/?tag=sunpou-22` |
 
@@ -39,22 +39,22 @@ Kindle の開始日、Music Unlimited の年と時刻は **未検証**（HANDOFF
 ## 3. 次にやること
 
 1. **測定**（`/measure`）。2026-09-07 から空いている
-2. 記事52の次候補（`docs/article-52-…` §6）: 縦型を同じ開口に当てる／手掛けを含む幅が本文で揃った型番／水栓の高さ
-3. タイトル短縮は上位3ページだけ（`cassette-konro/erabikata`、`kyatatsu/tenban-takasa`、`cassette-konro/bombe-honsuu`）。一斉には変えない
-4. クーラーボックスの本数記事は増やさない
+2. 記事53の次候補（`docs/article-53-…` §6）: 収納サイズを荷室の高さに足す／モンベルの適応身長（2026-12-10は商品ページが取れず）／イスカ全長208cmの他型番
+3. 記事52の次候補は月曜分のまま: 縦型を同じ開口に当てる／手掛けを含む幅が本文で揃った型番／水栓の高さ
+4. タイトル短縮は上位3ページだけ（`cassette-konro/erabikata`、`kyatatsu/tenban-takasa`、`cassette-konro/bombe-honsuu`）。一斉には変えない
+5. クーラーボックスの本数記事は増やさない
 
-## 4. 記事52で残した未検証
+## 4. 記事53で残した未検証
 
-- 実ドアの内のり、梱包・手掛け・ノブを含む実搬入
-- ホースを外して通るか
-- 日立の手掛けの出幅（「含まない」とは書く。mmは無い）
-- 東芝の表のボディ幅が、寸法図の緑色（手掛けを含む）と同じか
-- パナソニックの本体寸法が手掛けを含むか
-- 廊下で奥行を開口に向けられるか
-- 縦型の開口判定、他社の梱包寸法
+- 地面に寝たときの頭や足の出方
+- 各社の「まで」の測り方が同じか
+- 1468以外の全長208cmに、FAQの170〜185cmが当てはまるか
+- 1517の推奨文を上限として読むこと（読んでいない。195cmに170cmが収まるかは未掲載）
+- MOUNTAIN PEAK 700の「身長180cm」に「まで」が無い
+- 全長だけの型番（コールマン約190cm、スノーピーク196cm、RABAIMA 233×140cm、MINIMARHYTHM、キッズ181.5cm）の対応上限
+- モンベルの適応身長（2026-12-10に公式ショップが商品仕様を返さなかった）
+- 収納サイズと荷室
 - 検索ボリューム
-
-日立の仕様URLは 2026-12-07 に `kadenfan.hitachi.co.jp` から `www.kadenova.global` へ転送された。数字は転送先のJSON。
 
 ## 5. 判断待ち
 
@@ -82,15 +82,16 @@ Kindle の開始日、Music Unlimited の年と時刻は **未検証**（HANDOFF
 
 ```bash
 cd site && npm run build
-python3 tools/check-article-52.py
-python3 tools/figures/build.py washer-door-opening-width-fit-eyecatch
+python3 tools/check-article-53.py
+python3 tools/figures/build.py sleeping-bag-height-limit-fit-eyecatch
+python3 tools/figures/photo_eyecatch.py sleeping-bag-height-limit-fit
 ```
 
 ## 7. 地図
 
 | ファイル | 中身 |
 |---|---|
-| `docs/article-52-washer-door-opening-width-fit.md` | 最新記事の出典・検算・未検証 |
+| `docs/article-53-sleeping-bag-height-limit-fit.md` | 最新記事の出典・検算・未検証 |
 | `docs/growth-ledger.md` | 変更履歴。ベースラインは 2026-10-28 |
 | `docs/measurement-2026-09-07.md` | 測定の最新 |
 | `specs/article-contract.md` | 公開の二値基準 |
