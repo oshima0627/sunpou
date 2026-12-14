@@ -146,6 +146,7 @@ lead: 全開1379。全開−閉じは302で、東芝12kgの431より小さい
 - **ドラム式のドア全開に要る前方スペース** — [ドラム式のドア開け時の奥行](/washer/drum-door-open-front-space/)で扱っています
 - **投入口の高さ・開口の幅と奥行** — [投入口の高さ](/washer/vertical-opening-height/)で扱っています
 - **かさ上げ台を足した閉じた全高** — [公式の上がりを足して棚下に入るか](/washer/pedestal-raise-shelf-fit/)です。本記事はフタを開けた高さです
+- **室内ドアを通すときの幅** — [縦型の外形幅と開口600・650・700mm](/washer/vertical-door-width-fit/)です。本記事はフタを開けた高さです
 - **TOTO以外の防水パンの内寸** — [LIXILとパナソニックの内寸](/washer/lixil-panasonic-pan-inner-depth/)で整理しています
 - **金額・取扱状況・工事費** — 扱いません
 

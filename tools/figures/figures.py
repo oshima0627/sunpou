@@ -1878,6 +1878,34 @@ DOOR_WIDTH_BARS = [
 ]
 
 
+VERT_DOOR_BARS = [
+    # 製品, 外形幅, 600mmとの差, 文言
+    ("NA-FA10K6", 592, 8, "余る"),
+    ("ES-GV10L", 600, 0, "ぴったり"),
+    ("AW-9DPB6", 600, 0, "ぴったり"),
+    ("NA-FA12V6", 637, 37, "出る"),
+    ("BW-X120P", 640, 40, "出る"),
+]
+
+
+def washer_vertical_door_width_fit_eyecatch(f):
+    """縦型の外形幅は、開口600mmに11機種中8機種入る。出るのは3機種。"""
+    f.header("600mmに入るのは8機種",
+             "出るのは3機種。不足は40mm",
+             key="8", key_label="600mmに入る", key_unit="機種")
+
+    x0, sc, top, rh = 500, 8, 176, 68
+    ys = f.rows(len(VERT_DOOR_BARS), top=top, rh=rh, highlight=4)
+    for (name, width, n, kind), y in zip(VERT_DOOR_BARS, ys):
+        bw = 8 if n == 0 else n * sc
+        c1, c2 = (WARNB, WARN) if kind == "出る" else (PALE2, PALE)
+        f.bar(x0, y + 22, bw, 20, c1, c2, NAVY, 2, radius=0.3)
+        f.text(58, y + 6, 420, 24, name, 16, INK, bold=True)
+        f.text(58, y + 32, 420, 20, f"{width}mm・{n}mm{kind}", 14, MUTE)
+
+    f.footer("棒は開口600mmとの差です。0mmはぴったり。")
+
+
 def washer_door_opening_width_fit_eyecatch(f):
     """ホースを含む外形幅は、開口600mmに10機種とも出る。不足は30〜45mm。"""
     f.header("開口600mmは0機種",
@@ -1926,6 +1954,7 @@ def sleeping_bag_height_limit_fit_eyecatch(f):
 
 
 ORDER = [
+    "washer-vertical-door-width-fit-eyecatch",
     "sleeping-bag-height-limit-fit-eyecatch",
     "washer-door-opening-width-fit-eyecatch",
     "carry-wagon-fold-cargo-bed-fit-eyecatch",
@@ -1995,6 +2024,7 @@ ORDER = [
 ]
 
 FIGURES = {
+    "washer-vertical-door-width-fit-eyecatch": washer_vertical_door_width_fit_eyecatch,
     "sleeping-bag-height-limit-fit-eyecatch": sleeping_bag_height_limit_fit_eyecatch,
     "washer-door-opening-width-fit-eyecatch": washer_door_opening_width_fit_eyecatch,
     "carry-wagon-fold-cargo-bed-fit-eyecatch": carry_wagon_fold_cargo_bed_fit_eyecatch,
