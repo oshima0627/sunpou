@@ -14,7 +14,7 @@ Amazon の商品比較サイト「**寸法帳**」（旧称「寸法で選ぶ」
 | 公開URL | **https://sunpou.nexeed-lab.com/** |
 | リポジトリ | `github.com/oshima0627/sunpou`（**`main` が本番**。push すると Cloudflare Workers Builds がデプロイ） |
 | ソース | `site/`（Root directory は `/site`） |
-| 記事 | **55本**。最新は **記事54 `/washer/vertical-door-width-fit/`（2026-12-14）** → `docs/article-54-washer-vertical-door-width-fit.md`。縦型11機種のホースを含む外形幅を開口600／650／700mmで判定。600mmは8機種（余り0mmは ES-GV10L と AW-9DPB6。最小の入りは NA-FA10K6 の8mm）。出るのは3機種（不足37mmが2、40mmは BW-X120P）。650mmは11機種、余り10mmがいちばん小さい。依頼の第1〜第3候補（買い替え外形差・ふた全開・奥行とかさ上げ）は既存と重なるので不採用。検索ボリュームは未取得（仮説）。Amazon直リンクは NA-FA10K6-W（B0GWCXR3HR）と NA-FA12V6-W（B0GWCJYB7F）。`afbody: none`。検算は `tools/check-article-54.py`。直前は記事53 `/sleeping-bag/height-limit-fit/` |
+| 記事 | **55本**。最新は **記事54 `/washer/vertical-door-width-fit/`（2026-12-14）** → `docs/article-54-washer-vertical-door-width-fit.md`。縦型11機種のホースを含む外形幅を開口600／650／700mmで判定。600mmは8機種（余り0mmは ES-GV10L と AW-9DPB6。最小の入りは NA-FA10K6 の8mm）。出るのは3機種（不足37mmが2、40mmは BW-X120P）。650mmは11機種、余り10mmがいちばん小さい。依頼の第1〜第3候補（買い替え外形差・ふた全開・奥行とかさ上げ）は既存と重なるので不採用。検索ボリュームは未取得（仮説）。Amazon直リンクは NA-FA10K6-W（B0GWCXR3HR）と NA-FA12V6-W（B0GWCJYB7F）。`afbody: none`。検算は `tools/check-article-54.py`。PR は [#75](https://github.com/oshima0627/sunpou/pull/75)。直前は記事53 `/sleeping-bag/height-limit-fit/` |
 | 運営者 | 大島 直孝 / info@nexeed-lab.com |
 | X | **@sunpou_lab**（予約は 2026-09-18 まで。当時フォロワー0） |
 
