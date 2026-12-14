@@ -1,4 +1,17 @@
 {
+ "washer-vertical-door-width-fit": {
+  "kicker": "縦型の搬入",
+  "lines": [
+   "開口600mmは",
+   "8機種"
+  ],
+  "band": [
+   640,
+   390,
+   1170,
+   600
+  ]
+ },
  "washer-door-opening-width-fit": {
   "kicker": "ドラムの搬入",
   "lines": [

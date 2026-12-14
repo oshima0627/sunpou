@@ -1,8 +1,18 @@
 # 洗濯機を防水パン・フタの高さ・ドアの前方スペースで選ぶ
 
-ドラム式・縦型洗濯機の通販ページでは容量kgや乾燥方式が中心ですが、<strong>置き場の内のりに収まるかは閉めた外形奥行、家の防水パンに置けるかは奥行内寸、上の棚に当たるかはフタ全開時の高さ、ドラム式のドアが前の壁や洗面台に当たるかはドア開け時の奥行、かさ上げ後に棚へ当たるかは閉じた全高に公式の上がりを足した数字、室内のドアを通るかはホースを含む外形幅で決まります。</strong>
+ドラム式・縦型洗濯機の通販ページでは容量kgや乾燥方式が中心ですが、<strong>置き場の内のりに収まるかは閉めた外形奥行、家の防水パンに置けるかは奥行内寸、上の棚に当たるかはフタ全開時の高さ、ドラム式のドアが前の壁や洗面台に当たるかはドア開け時の奥行、かさ上げ後に棚へ当たるかは閉じた全高に公式の上がりを足した数字、室内のドアを通るかはホースを含む外形幅で決まり、ドラム式と縦型は別の型番です。</strong>
 
 <div class="topic-stack">
+  <section class="topic">
+    <span class="topic__label">縦型の開口</span>
+    <h2 class="topic__title">開口600mmは縦型8機種。出るのは3機種で、不足40mmがいちばん大きい</h2>
+    <ul class="topic__points">
+      <li><strong>ホースを含む外形幅で、開口600mmに入るのは8機種。</strong> 余り0mmはシャープ ES-GV10L と東芝 AW-9DPB6</li>
+      <li><strong>出るのは3機種。</strong> 37mmが2機種、40mmは日立 BW-X120P の640mm</li>
+      <li><strong>開口650mmには11機種とも入る。</strong> 余り10mmがいちばん小さいのは BW-X120P</li>
+    </ul>
+    <a class="topic__cta" href="/washer/vertical-door-width-fit/">縦型の開口幅と外形幅の記事を読む</a>
+  </section>
   <section class="topic">
     <span class="topic__label">ドアの開口</span>
     <h2 class="topic__title">開口600mmは外形幅で0機種。650mmなら10機種、余り5mmがいちばん小さい</h2>
