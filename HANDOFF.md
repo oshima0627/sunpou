@@ -1,6 +1,6 @@
 # HANDOFF
 
-最終更新: **2026-12-14**（記事55。最新は記事54 `/washer/vertical-door-width-fit/`。§2の測定は 2026-09-07 のまま。成長台帳のベースラインは 2026-10-28。⚠️ **測定そのものは古い**）（このファイルだけ読めば再開できる状態を保つ。**継ぎ足さず書き直す。履歴は git log。**）
+最終更新: **2026-12-17**（記事56本。最新は記事55 `/single-burner/gotoku-pot-fit/`。§2の測定は 2026-09-07 のまま。成長台帳のベースラインは 2026-10-28。⚠️ **測定そのものは古い**）（このファイルだけ読めば再開できる状態を保つ。**継ぎ足さず書き直す。履歴は git log。**）
 
 ---
 
@@ -14,7 +14,7 @@ Amazon の商品比較サイト「**寸法帳**」（旧称「寸法で選ぶ」
 | 公開URL | **https://sunpou.nexeed-lab.com/** |
 | リポジトリ | `github.com/oshima0627/sunpou`（**`main` が本番**。push すると Cloudflare Workers Builds がデプロイ） |
 | ソース | `site/`（Root directory は `/site`） |
-| 記事 | **55本**。最新は **記事54 `/washer/vertical-door-width-fit/`（2026-12-14）** → `docs/article-54-washer-vertical-door-width-fit.md`。縦型11機種のホースを含む外形幅を開口600／650／700mmで判定。600mmは8機種（余り0mmは ES-GV10L と AW-9DPB6。最小の入りは NA-FA10K6 の8mm）。出るのは3機種（不足37mmが2、40mmは BW-X120P）。650mmは11機種、余り10mmがいちばん小さい。依頼の第1〜第3候補（買い替え外形差・ふた全開・奥行とかさ上げ）は既存と重なるので不採用。検索ボリュームは未取得（仮説）。Amazon直リンクは NA-FA10K6-W（B0GWCXR3HR）と NA-FA12V6-W（B0GWCJYB7F）。`afbody: none`。検算は `tools/check-article-54.py`。PR は [#75](https://github.com/oshima0627/sunpou/pull/75)。直前は記事53 `/sleeping-bag/height-limit-fit/` |
+| 記事 | **56本**。最新は **記事55 `/single-burner/gotoku-pot-fit/`（2026-12-17）** → `docs/article-55-single-burner-gotoku-pot-fit.md`。五徳の外径と内径がある3機種に、ポットの公表直径6つを当てた。18組のうち載るのは5組。120mmが載るのは ST-310 だけ（余り10mm）。SOD-300S は8mm、SOD-320 は14mmはみ出す。128mmの余りは2mm。101mmは3機種とも載る。小さすぎは0組（内径まで最短41mm）。底径の語は未掲載。ST-340 の推奨上限190mmはゴトク130mmより60mm大きい。収納サイズの荷室と、ローテーブル×ツーバーナーは見送り。検索ボリュームは未取得（仮説）。Amazon直リンクは載せていない。`afbody: none`。`bounty: outdoor`。検算は `tools/check-article-55.py`。直前は記事54 `/washer/vertical-door-width-fit/` |
 | 運営者 | 大島 直孝 / info@nexeed-lab.com |
 | X | **@sunpou_lab**（予約は 2026-09-18 まで。当時フォロワー0） |
 
@@ -24,7 +24,7 @@ Amazon の商品比較サイト「**寸法帳**」（旧称「寸法で選ぶ」
 
 | id | 終了 | リンク |
 |---|---|---|
-| `kindle-bfcm-2026` | **2026-12-07T23:59:59+09:00** | 2026-12-14時点では終了時刻を過ぎている。表示はサイト側が落とす |
+| `kindle-bfcm-2026` | **2026-12-07T23:59:59+09:00** | 2026-12-17時点では終了時刻を過ぎている。表示はサイト側が落とす |
 | `audible-premium-2026` | **2026-12-23T23:59:59+09:00** | Audible の Amazon URL |
 | `music-unlimited-2026` | **2027-01-11T23:59:59+09:00** | `https://www.amazon.co.jp/music/unlimited/?tag=sunpou-22` |
 
@@ -39,21 +39,23 @@ Kindle の開始日、Music Unlimited の年と時刻は **未検証**（HANDOFF
 ## 3. 次にやること
 
 1. **測定**（`/measure`）。2026-09-07 から空いている
-2. 記事54の次候補（`docs/article-54-…` §6）: 手掛けの出幅が本文で揃った型番／水栓の高さ／ES-GE5K の設置幅640mmの条件
-3. 記事53の次候補: 収納サイズを荷室の高さに足す／モンベルの適応身長／イスカ全長208cmの他型番
+2. 記事55の次候補（`docs/article-55-…` §6）: 収納サイズの合計と荷室／ローテーブルとツーバーナー外形／内径が文章に無いバーナー
+3. 記事54の次候補: 手掛けの出幅が本文で揃った型番／水栓の高さ／ES-GE5K の設置幅640mmの条件
 4. タイトル短縮は上位3ページだけ（`cassette-konro/erabikata`、`kyatatsu/tenban-takasa`、`cassette-konro/bombe-honsuu`）。一斉には変えない
 5. クーラーボックスの本数記事は増やさない
 
-## 4. 記事54で残した未検証
+## 4. 記事55で残した未検証
 
-- 実住宅のドア内のり。戸当たり、ノブ、敷居、梱包、台車を含む実搬入
-- ホースを外して通るか。廊下で奥行を開口に向けられるか
-- 日立・東芝の手掛けの出幅（「含まない」と書くだけで mm は無い）
-- NA-FA8H6 と NA-FA10K6 の、手掛けを除いた本体幅
-- NA-FA9K6 の手掛け幅（総外形592×635×1071mmだけ確認）
-- NA-FA12V6 製品ページの「高さ1.086 mm」（採用していない。仕様表の1086mm）
-- ES-GE5K の設置幅640mmをドアの通過に使うか
+- クッカー6つの底径。底が公表直径より小さいか
+- 爪の厚み、風、実際に置いた傾き
+- 水や食材を入れた合計が耐荷重5kgを超えるか
+- GS-100R2 の φ106mm を五徳外径と読むこと（ページはゴトク径と書いていない）
+- MG-142 は φ76.2 だが直火禁止。判定に入れていない
+- E-104 の φ120 が取手を含むか。SOD-460 の 144×144mm を直径と読むこと
+- カタログのチタンポット1100は158mm。現行ページの156mmを採用し、158mmは使っていない
+- ST-340・P-153・SOD-311・CB-JCB・ST-350・GS-1000 の五徳内径
 - 検索ボリューム
+- Amazon直リンク。ST-310 と SCS-008T は型番は見えたが、記事の五徳内外径と φ120 は商品ページに無かった
 
 ## 5. 判断待ち
 
@@ -81,16 +83,17 @@ Kindle の開始日、Music Unlimited の年と時刻は **未検証**（HANDOFF
 
 ```bash
 cd site && npm run build
-python3 tools/check-article-54.py
-python3 tools/figures/build.py washer-vertical-door-width-fit-eyecatch
-python3 tools/figures/photo_eyecatch.py washer-vertical-door-width-fit
+python3 tools/check-article-55.py
+python3 tools/figures/build.py single-burner-gotoku-pot-fit-eyecatch
+python3 tools/figures/photo_eyecatch.py single-burner-gotoku-pot-fit
+python3 tools/make-card-thumbs.py
 ```
 
 ## 7. 地図
 
 | ファイル | 中身 |
 |---|---|
-| `docs/article-54-washer-vertical-door-width-fit.md` | 最新記事の出典・検算・未検証 |
+| `docs/article-55-single-burner-gotoku-pot-fit.md` | 最新記事の出典・検算・未検証 |
 | `docs/growth-ledger.md` | 変更履歴。ベースラインは 2026-10-28 |
 | `docs/measurement-2026-09-07.md` | 測定の最新 |
 | `specs/article-contract.md` | 公開の二値基準 |

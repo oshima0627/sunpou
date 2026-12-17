@@ -13,14 +13,15 @@
 
 // 近いカテゴリ（近い順）。ここに無いカテゴリは従来どおり新着で埋める。
 const RELATED_CATEGORIES = {
-  coolerbox: ['sleeping-bag', 'cassette-konro', 'tent', 'camp-chair', 'fire-pit', 'portable-power', 'carry-wagon'],
-  'cassette-konro': ['sleeping-bag', 'coolerbox', 'tent', 'camp-chair', 'fire-pit', 'portable-power', 'carry-wagon'],
-  tent: ['sleeping-bag', 'coolerbox', 'cassette-konro', 'camp-chair', 'fire-pit', 'portable-power', 'carry-wagon'],
-  'camp-chair': ['sleeping-bag', 'tent', 'coolerbox', 'cassette-konro', 'fire-pit', 'portable-power', 'carry-wagon'],
-  'fire-pit': ['sleeping-bag', 'tent', 'camp-chair', 'coolerbox', 'cassette-konro', 'portable-power', 'carry-wagon'],
-  'portable-power': ['sleeping-bag', 'tent', 'camp-chair', 'fire-pit', 'coolerbox', 'cassette-konro', 'carry-wagon'],
-  'carry-wagon': ['sleeping-bag', 'tent', 'camp-chair', 'fire-pit', 'portable-power', 'coolerbox', 'cassette-konro'],
-  'sleeping-bag': ['tent', 'camp-chair', 'fire-pit', 'coolerbox', 'cassette-konro', 'carry-wagon'],
+  coolerbox: ['single-burner', 'sleeping-bag', 'cassette-konro', 'tent', 'camp-chair', 'fire-pit', 'portable-power', 'carry-wagon'],
+  'cassette-konro': ['single-burner', 'sleeping-bag', 'coolerbox', 'tent', 'camp-chair', 'fire-pit', 'portable-power', 'carry-wagon'],
+  tent: ['single-burner', 'sleeping-bag', 'coolerbox', 'cassette-konro', 'camp-chair', 'fire-pit', 'portable-power', 'carry-wagon'],
+  'camp-chair': ['single-burner', 'sleeping-bag', 'tent', 'coolerbox', 'cassette-konro', 'fire-pit', 'portable-power', 'carry-wagon'],
+  'fire-pit': ['single-burner', 'sleeping-bag', 'tent', 'camp-chair', 'coolerbox', 'cassette-konro', 'portable-power', 'carry-wagon'],
+  'portable-power': ['single-burner', 'sleeping-bag', 'tent', 'camp-chair', 'fire-pit', 'coolerbox', 'cassette-konro', 'carry-wagon'],
+  'carry-wagon': ['single-burner', 'sleeping-bag', 'tent', 'camp-chair', 'fire-pit', 'portable-power', 'coolerbox', 'cassette-konro'],
+  'sleeping-bag': ['single-burner', 'tent', 'camp-chair', 'fire-pit', 'coolerbox', 'cassette-konro', 'carry-wagon'],
+  'single-burner': ['cassette-konro', 'tent', 'camp-chair', 'fire-pit', 'sleeping-bag', 'coolerbox', 'carry-wagon'],
   'cabin-bag': ['tire-chain'],
   'tire-chain': ['cabin-bag'],
   washer: ['fridge', 'dishwasher'],

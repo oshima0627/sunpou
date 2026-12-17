@@ -1937,6 +1937,30 @@ BAG_BARS = [
 ]
 
 
+POT120 = [
+    ("ST-310 外径130", "載る", 10),
+    ("SOD-300S 外径112", "はみ出", 8),
+    ("SOD-320 外径106", "はみ出", 14),
+]
+
+
+def single_burner_gotoku_pot_fit_eyecatch(f):
+    """直径120mmが載るのは1機種。余り10mm。8mmと14mmははみ出す。"""
+    f.header("120mmが載るのは1機種",
+             "余り10mm。はみ出しは8mmと14mm",
+             key="1", key_label="120mmが載る", key_unit="機種")
+
+    sc, x0 = 26, 460
+    ys = f.rows(len(POT120), top=186, rh=112, highlight=0)
+    for (name, kind, n), y in zip(POT120, ys):
+        fill, edge = (NAVY2, NAVY) if kind == "載る" else (WARNB, WARN)
+        f.bar(x0, y + 36, n * sc, 28, fill, edge, NAVY, 2, radius=0.3)
+        f.text(64, y + 28, 380, 32, name, 20, INK, bold=True)
+        f.text(x0 + n * sc + 14, y + 30, 220, 32, f"{kind}{n}mm", 22, NAVY, bold=True)
+
+    f.footer("棒は直径120mmと、五徳の外径との差です。")
+
+
 def sleeping_bag_height_limit_fit_eyecatch(f):
     """身長180cmで対応上限を超えるのは5行。いちばん近い不足は2cm。"""
     f.header("180cmで出るのは5行",
@@ -1954,6 +1978,7 @@ def sleeping_bag_height_limit_fit_eyecatch(f):
 
 
 ORDER = [
+    "single-burner-gotoku-pot-fit-eyecatch",
     "washer-vertical-door-width-fit-eyecatch",
     "sleeping-bag-height-limit-fit-eyecatch",
     "washer-door-opening-width-fit-eyecatch",
@@ -2024,6 +2049,7 @@ ORDER = [
 ]
 
 FIGURES = {
+    "single-burner-gotoku-pot-fit-eyecatch": single_burner_gotoku_pot_fit_eyecatch,
     "washer-vertical-door-width-fit-eyecatch": washer_vertical_door_width_fit_eyecatch,
     "sleeping-bag-height-limit-fit-eyecatch": sleeping_bag_height_limit_fit_eyecatch,
     "washer-door-opening-width-fit-eyecatch": washer_door_opening_width_fit_eyecatch,
