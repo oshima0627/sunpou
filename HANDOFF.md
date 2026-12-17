@@ -14,7 +14,7 @@ Amazon の商品比較サイト「**寸法帳**」（旧称「寸法で選ぶ」
 | 公開URL | **https://sunpou.nexeed-lab.com/** |
 | リポジトリ | `github.com/oshima0627/sunpou`（**`main` が本番**。push すると Cloudflare Workers Builds がデプロイ） |
 | ソース | `site/`（Root directory は `/site`） |
-| 記事 | **56本**。最新は **記事55 `/single-burner/gotoku-pot-fit/`（2026-12-17）** → `docs/article-55-single-burner-gotoku-pot-fit.md`。五徳の外径と内径がある3機種に、ポットの公表直径6つを当てた。18組のうち載るのは5組。120mmが載るのは ST-310 だけ（余り10mm）。SOD-300S は8mm、SOD-320 は14mmはみ出す。128mmの余りは2mm。101mmは3機種とも載る。小さすぎは0組（内径まで最短41mm）。底径の語は未掲載。ST-340 の推奨上限190mmはゴトク130mmより60mm大きい。収納サイズの荷室と、ローテーブル×ツーバーナーは見送り。検索ボリュームは未取得（仮説）。Amazon直リンクは載せていない。`afbody: none`。`bounty: outdoor`。検算は `tools/check-article-55.py`。直前は記事54 `/washer/vertical-door-width-fit/` |
+| 記事 | **56本**。最新は **記事55 `/single-burner/gotoku-pot-fit/`（2026-12-17）** → `docs/article-55-single-burner-gotoku-pot-fit.md`。五徳の外径と内径がある3機種に、ポットの公表直径6つを当てた。18組のうち載るのは5組。120mmが載るのは ST-310 だけ（余り10mm）。SOD-300S は8mm、SOD-320 は14mmはみ出す。128mmの余りは2mm。101mmは3機種とも載る。小さすぎは0組（内径まで最短41mm）。底径の語は未掲載。ST-340 の推奨上限190mmはゴトク130mmより60mm大きい。収納サイズの荷室と、ローテーブル×ツーバーナーは見送り。検索ボリュームは未取得（仮説）。Amazon直リンクは載せていない。`afbody: none`。`bounty: outdoor`。検算は `tools/check-article-55.py`。PR は [#76](https://github.com/oshima0627/sunpou/pull/76)。直前は記事54 `/washer/vertical-door-width-fit/` |
 | 運営者 | 大島 直孝 / info@nexeed-lab.com |
 | X | **@sunpou_lab**（予約は 2026-09-18 まで。当時フォロワー0） |
 
