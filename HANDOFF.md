@@ -1,6 +1,6 @@
 # HANDOFF
 
-最終更新: **2026-12-18**（記事56本。最新は記事55 `/single-burner/gotoku-pot-fit/`。Amazon直リンクの追加はブランチ `cursor/amazon-direct-links-2d9d`。§2の測定は 2026-09-07 のまま。成長台帳のベースラインは 2026-10-28。⚠️ **測定そのものは古い**）（このファイルだけ読めば再開できる状態を保つ。**継ぎ足さず書き直す。履歴は git log。**）
+最終更新: **2026-12-18**（記事56本。最新は記事55 `/single-burner/gotoku-pot-fit/`。Amazon直リンクの追加は [#77](https://github.com/oshima0627/sunpou/pull/77)（ブランチ `cursor/amazon-direct-links-2d9d`）。§2の測定は 2026-09-07 のまま。成長台帳のベースラインは 2026-10-28。⚠️ **測定そのものは古い**）（このファイルだけ読めば再開できる状態を保つ。**継ぎ足さず書き直す。履歴は git log。**）
 
 ---
 
@@ -39,7 +39,7 @@ Kindle の開始日、Music Unlimited の年と時刻は **未検証**（HANDOFF
 ## 3. 次にやること
 
 1. **測定**（`/measure`）。2026-09-07 から空いている
-2. Amazon直リンク（2026-12-18、ブランチ `cursor/amazon-direct-links-2d9d`）。洗濯機・冷蔵庫で、商品ページの型番と外形が一致した15キーを `site/content/amazon-products.json` に足した。検索のまま残した型番と、`B0FN3QH4NX`（CB-SL-1。商品名「-」は title のブランド欄が空なだけで、ページの型番と 328×275×84mm は一致。差し替えなし）の理由は、そのPR本文。キャンペーン枠は未変更
+2. Amazon直リンク（2026-12-18、[#77](https://github.com/oshima0627/sunpou/pull/77)）。洗濯機・冷蔵庫で、商品ページの型番と外形が一致した15キーを `site/content/amazon-products.json` に足した。検索のまま残した型番と、`B0FN3QH4NX`（CB-SL-1。商品名「-」は title のブランド欄が空なだけで、ページの型番と 328×275×84mm は一致。差し替えなし）の理由は、そのPR本文。キャンペーン枠は未変更
 3. 記事55の次候補（`docs/article-55-…` §6）: 収納サイズの合計と荷室／ローテーブルとツーバーナー外形／内径が文章に無いバーナー
 4. 記事54の次候補: 手掛けの出幅が本文で揃った型番／水栓の高さ／ES-GE5K の設置幅640mmの条件
 5. タイトル短縮は上位3ページだけ（`cassette-konro/erabikata`、`kyatatsu/tenban-takasa`、`cassette-konro/bombe-honsuu`）。一斉には変えない
