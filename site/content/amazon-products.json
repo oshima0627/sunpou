@@ -1,10 +1,10 @@
 {
-  "//": "Amazon.co.jp 商品ページ（/dp/ASIN）への直リンク台帳。キーは記事の [[LINK:商品名]] の商品名と一字一句同じ。2026-10-28 に各 ASIN の商品ページを開き、製品名・型番・サイズ（バリエーションはサイズ/型の選択肢まで）が記事の機種と一致することを確認した。amazonTitle は確認時の Amazon 上の商品名（照合用。サイトには出さない）。価格・在庫は載せない。載っていない商品名は従来どおり検索結果ページへ向く。ASIN を足すときは必ず商品ページを開いて照合すること。",
+  "//": "Amazon.co.jp 商品ページ（/dp/ASIN）への直リンク台帳。キーは記事の [[LINK:商品名]] の商品名と一字一句同じ。2026-10-28 に各 ASIN の商品ページを開き、製品名・型番・サイズ（バリエーションはサイズ/型の選択肢まで）が記事の機種と一致することを確認した。amazonTitle は確認時の Amazon 上の商品名（照合用。サイトには出さない）。価格・在庫は載せない。載っていない商品名は従来どおり検索結果ページへ向く。ASIN を足すときは必ず商品ページを開いて照合すること。 2026-12-18 に洗濯機・冷蔵庫の検索リンクを、商品ページで型番と外形が一致したものだけ追加した。色や開きの符号が付くSKUは、記事の外形と一致したページだけ。",
   "Panasonic NA-LX129FL-W": {
     "asin": "B0HFYXTSLX",
-    "amazonTitle": "Panasonic NA-LX129FL-W Front-Type Washer/Dryer, Washes 26.5 lbs (12 kg), Dries 13.2 lbs (6 kg), Left Opening",
-    "checkedAt": "2026-12-07",
-    "note": "商品ページ https://www.amazon.co.jp/dp/B0HFYXTSLX の品番は NA-LX129FL-W。寸法は「73.2奥行き x 63.9幅 x 106高さ cm」。公式仕様の給･排水ホースを含む639×1060×732mm（幅×高さ×奥行）と一致。左開き・マットホワイト。2026-11-23 の確認と同じ型番・同じ寸法。"
+    "amazonTitle": "パナソニック 日本製 ドラム式洗濯乾燥機 洗濯12kg/乾燥6kg 左開き NA-LX129FL-W マットホワイト 乾燥長持ちユニット トリプル自動投入 温水スゴ落ち泡洗浄 ナノイーX はやふわ乾燥ヒートポンプ カラー液晶タッチパネル スマホで洗濯",
+    "checkedAt": "2026-12-18",
+    "note": "商品ページ https://www.amazon.co.jp/dp/B0HFYXTSLX の品番は NA-LX129FL-W。寸法は「73.2奥行き x 63.9幅 x 106高さ cm」。公式仕様の給･排水ホースを含む639×1060×732mm（幅×高さ×奥行）と一致。左開き・マットホワイト。2026-12-18 に同じ型番・同じ寸法を再確認。"
   },
   "Panasonic NR-E45RY3L-S": {
     "asin": "B0G63M3YDZ",
@@ -15,8 +15,8 @@
   "Panasonic NR-C37WS2L-K": {
     "asin": "B0FR8ZC34P",
     "amazonTitle": "パナソニック 冷蔵庫 幅も奥行も60cm 365L 左開き NR-C37WS2L-K ストーンブラック 石目調 3ドア ナノイーX 奥まで見えるフルオープン サクッと切れる微凍結 野菜室真ん中 シャキシャキ野菜室 AIエコナビ",
-    "checkedAt": "2026-11-30",
-    "note": "商品ページ https://www.amazon.co.jp/dp/B0FR8ZC34P の品番は NR-C37WS2L-K。寸法は「60奥行き x 60幅 x 185高さ cm」。公式仕様 NR-C37WS2 の600×600×1850mmと一致。左開き。"
+    "checkedAt": "2026-12-18",
+    "note": "商品ページ https://www.amazon.co.jp/dp/B0FR8ZC34P の品番は NR-C37WS2L-K。寸法は「60奥行き x 60幅 x 185高さ cm」。公式仕様 NR-C37WS2 の600×600×1850mmと一致。左開き。2026-12-18 に同じ型番・同じ寸法を再確認。"
   },
   "シャープ SJ-PW37R-H": {
     "asin": "B0GRY5WQ2G",
@@ -46,11 +46,15 @@
   },
   "イワタニ カセットフー エコプレミアム3 CB-EPR-3": {
     "asin": "B0DBV9FHRS",
-    "amazonTitle": "イワタニ Iwatani 岩谷 カセットコンロ カセットフー カセットガス エコプレミアムIII 内炎式 簡易コンロ 防災グッズ 卓上用 停電対策 日本製 CB-EPR-3"
+    "amazonTitle": "イワタニ Iwatani 岩谷 カセットコンロ カセットフー カセットガス エコプレミアムIII 内炎式 簡易コンロ 防災グッズ 卓上用 停電対策 日本製 CB-EPR-3",
+    "checkedAt": "2026-12-18",
+    "note": "商品ページ https://www.amazon.co.jp/dp/B0DBV9FHRS の品番・型番は CB-EPR-3。寸法は 27.4奥行き x 33.4幅 x 8.9高さ cm、箇条書きは幅334×奥行274×高さ89mm。記事の334×274×89mmと一致。説明は土鍋10号が使える、と書いている。2026-12-18 に再確認。差し替えはしていない。"
   },
   "イワタニ カセットフー スリム CB-SL-1": {
     "asin": "B0FN3QH4NX",
-    "amazonTitle": "Iwatani イワタニ 岩谷 カセットフー スリム カセットこんろ CB-SL-1"
+    "amazonTitle": "Iwatani イワタニ 岩谷 カセットフー スリム カセットこんろ CB-SL-1",
+    "checkedAt": "2026-12-18",
+    "note": "商品ページ https://www.amazon.co.jp/dp/B0FN3QH4NX の h1 は「Iwatani イワタニ 岩谷 カセットフー スリム カセットこんろ CB-SL-1」。品番は CB-SL-1。バリエーションはアッシュブラウン×本体（本体のみ。ガスやケースのセットは別ASIN）。寸法は幅328×奥行275×高さ84mm（品目の寸法は 27.5奥行き x 32.8幅 x 8.4高さ cm）で、記事の328×275×84mmと一致。HTMLの title は「CB-SL-1 | : ホーム＆キッチン」で、縦棒とコロンのあいだのブランド欄が空。アソシエイトの商品別レポートで商品名が「-」、カテゴリがホームになるのは、この空欄とホーム＆キッチン区分に対応する。商品ページ自体の見出しは型番つきで、リンク先の差し替えはしていない。"
   },
   "イワタニ カセットフー ミニ CB-JRC-MN": {
     "asin": "B0F3D5DF1W",
@@ -194,20 +198,110 @@
   },
   "Panasonic NA-FA12V6-W": {
     "asin": "B0GWCJYB7F",
-    "amazonTitle": "Panasonic NA-FA12V6-W Fully Automatic Washing Machine, 26.5 lbs (12 kg), White, Triple Automatic Insertion, Foam Cleaning, Down Jacket Core, Blanket Coaster",
-    "checkedAt": "2026-12-14",
-    "note": "商品ページ https://www.amazon.co.jp/dp/B0GWCJYB7F の Model Number と Manufacturer Part Number は NA-FA12V6-W。寸法は 69.4D x 63.7W x 108.6H cm。公式仕様 NA-FA12V6 の総外形637×694×1086mm（給・排水ホースを含む）と一致。ホワイト。1台。2026-12-14 に同じ型番・同じ寸法を再確認。"
+    "amazonTitle": "パナソニック 全自動洗濯機 12kg NA-FA12V6-W ホワイト トリプル自動投入 スゴ落ち泡洗浄 ダウンジャケットコース 毛布コース",
+    "checkedAt": "2026-12-18",
+    "note": "商品ページ https://www.amazon.co.jp/dp/B0GWCJYB7F の品番・メーカー型番は NA-FA12V6-W。寸法は「69.4奥行き x 63.7幅 x 108.6高さ cm」。公式仕様 NA-FA12V6 の総外形637×694×1086mm（幅×奥行×高さ、給・排水ホースを含む）と一致。ホワイト。2026-12-18 に同じ型番・同じ寸法を再確認。"
   },
   "Panasonic NA-FA10K6-W": {
     "asin": "B0GWCXR3HR",
-    "amazonTitle": "Panasonic NA-FA10K6-W Fully Automatic Washing Machine, 22.0 lbs (10 kg), White, Automatic Dispensing Liquid Detergent & Fabric Softener, Foam Cleaning, Down Jacket Core, Blanket Core",
-    "checkedAt": "2026-12-14",
-    "note": "商品ページ https://www.amazon.co.jp/dp/B0GWCXR3HR の Model Number と Manufacturer Part Number は NA-FA10K6-W。寸法は 63.5D x 59.2W x 107.1H cm。公式仕様 NA-FA10K6 の総外形592×635×1071mm（給・排水ホースを含む）と一致。ホワイト。1台。2026-12-14 に同じ型番・同じ寸法を再確認。"
+    "amazonTitle": "パナソニック 全自動洗濯機 10kg NA-FA10K6-W ホワイト 液体洗剤・柔軟剤自動投入 スゴ落ち泡洗浄 ダウンジャケットコース 毛布コース",
+    "checkedAt": "2026-12-18",
+    "note": "商品ページ https://www.amazon.co.jp/dp/B0GWCXR3HR の品番・メーカー型番は NA-FA10K6-W。寸法は「63.5奥行き x 59.2幅 x 107.1高さ cm」。公式仕様 NA-FA10K6 の総外形592×635×1071mm（幅×奥行×高さ、給・排水ホースを含む）と一致。ホワイト。2026-12-18 に同じ型番・同じ寸法を再確認。"
   },
   "Panasonic NA-SD10UBL-W": {
     "asin": "B0FN766CTN",
-    "amazonTitle": "Panasonic NA-SD10UBL-W Drum Washer and Dryer, Width 23.6 inches (60 cm), Washing 22.0 lbs (10 kg)/Drying 11.0 lbs (5 kg), Left Opening, Automatic Dispensing Liquid Detergent and Fabric Softener",
-    "checkedAt": "2026-12-07",
-    "note": "商品ページ https://www.amazon.co.jp/dp/B0FN766CTN の品番は NA-SD10UBL-W。寸法は「65奥行き x 63.9幅 x 101高さ cm」。公式仕様の給･排水ホースを含む639×1010×650mm（幅×高さ×奥行）と一致。左開き・マットホワイト。2026-11-02 の確認と同じ型番・同じ寸法。"
+    "amazonTitle": "パナソニック 日本製 ドラム式洗濯乾燥機 幅60cm 洗濯10kg/乾燥5kg 左開き NA-SD10UBL-W マットホワイト 液体洗剤・柔軟剤自動投入 スゴ落ち泡洗浄 低温風パワフル乾燥 スマホで洗濯 コンパクト",
+    "checkedAt": "2026-12-18",
+    "note": "商品ページ https://www.amazon.co.jp/dp/B0FN766CTN の品番は NA-SD10UBL-W。寸法は「65奥行き x 63.9幅 x 101高さ cm」。公式仕様の給･排水ホースを含む639×1010×650mm（幅×高さ×奥行）と一致。左開き・マットホワイト。2026-12-18 に同じ型番・同じ寸法を再確認。"
+  },
+  "Panasonic NA-FA10K6": {
+    "asin": "B0GWCXR3HR",
+    "amazonTitle": "パナソニック 全自動洗濯機 10kg NA-FA10K6-W ホワイト 液体洗剤・柔軟剤自動投入 スゴ落ち泡洗浄 ダウンジャケットコース 毛布コース",
+    "checkedAt": "2026-12-18",
+    "note": "記事の型番は NA-FA10K6。商品ページ https://www.amazon.co.jp/dp/B0GWCXR3HR の品番は NA-FA10K6-W（ホワイト）。寸法は「63.5奥行き x 59.2幅 x 107.1高さ cm」で、記事の総外形592×635×1071mm（幅×奥行×高さ）と一致。2026-12-18 確認。"
+  },
+  "Panasonic NA-FA12V6": {
+    "asin": "B0GWCJYB7F",
+    "amazonTitle": "パナソニック 全自動洗濯機 12kg NA-FA12V6-W ホワイト トリプル自動投入 スゴ落ち泡洗浄 ダウンジャケットコース 毛布コース",
+    "checkedAt": "2026-12-18",
+    "note": "記事の型番は NA-FA12V6。商品ページ https://www.amazon.co.jp/dp/B0GWCJYB7F の品番は NA-FA12V6-W（ホワイト）。寸法は「69.4奥行き x 63.7幅 x 108.6高さ cm」で、記事の総外形637×694×1086mm（幅×奥行×高さ）と一致。2026-12-18 確認。"
+  },
+  "Panasonic NA-FA8K6": {
+    "asin": "B0GWCN3ZZ9",
+    "amazonTitle": "パナソニック 全自動洗濯機 8kg NA-FA8K6-W ホワイト 液体洗剤・柔軟剤自動投入 スゴ落ち泡洗浄 ダウンジャケットコース 毛布コース",
+    "checkedAt": "2026-12-18",
+    "note": "記事の型番は NA-FA8K6。商品ページ https://www.amazon.co.jp/dp/B0GWCN3ZZ9 の品番・メーカー型番は NA-FA8K6-W。寸法は「63.5奥行き x 59.2幅 x 107.1高さ cm」で、記事の総外形592×635×1071mm（幅×奥行×高さ）と一致。2026-12-18 確認。"
+  },
+  "Panasonic NA-FA10H6": {
+    "asin": "B0GWD7684Y",
+    "amazonTitle": "パナソニック 全自動洗濯機 10kg NA-FA10H6-W ホワイト スゴ落ち泡洗浄 ダウンジャケットコース 毛布コース",
+    "checkedAt": "2026-12-18",
+    "note": "記事の型番は NA-FA10H6。商品ページ https://www.amazon.co.jp/dp/B0GWD7684Y の品番・メーカー型番は NA-FA10H6-W。寸法は「62.8奥行き x 59.2幅 x 102.4高さ cm」で、記事の総外形592×628×1024mm（幅×奥行×高さ）と一致。2026-12-18 確認。"
+  },
+  "Panasonic NA-LX129FL": {
+    "asin": "B0HFYXTSLX",
+    "amazonTitle": "パナソニック 日本製 ドラム式洗濯乾燥機 洗濯12kg/乾燥6kg 左開き NA-LX129FL-W マットホワイト 乾燥長持ちユニット トリプル自動投入 温水スゴ落ち泡洗浄 ナノイーX はやふわ乾燥ヒートポンプ カラー液晶タッチパネル スマホで洗濯",
+    "checkedAt": "2026-12-18",
+    "note": "記事の型番は NA-LX129FL（左開き）。商品ページ https://www.amazon.co.jp/dp/B0HFYXTSLX の品番は NA-LX129FL-W。寸法は「73.2奥行き x 63.9幅 x 106高さ cm」で、記事の639×732×1060mm（幅×奥行×高さ）と一致。2026-12-18 確認。"
+  },
+  "Panasonic NA-SD10UBL": {
+    "asin": "B0FN766CTN",
+    "amazonTitle": "パナソニック 日本製 ドラム式洗濯乾燥機 幅60cm 洗濯10kg/乾燥5kg 左開き NA-SD10UBL-W マットホワイト 液体洗剤・柔軟剤自動投入 スゴ落ち泡洗浄 低温風パワフル乾燥 スマホで洗濯 コンパクト",
+    "checkedAt": "2026-12-18",
+    "note": "記事の型番は NA-SD10UBL（左開き）。商品ページ https://www.amazon.co.jp/dp/B0FN766CTN の品番は NA-SD10UBL-W。寸法は「65奥行き x 63.9幅 x 101高さ cm」で、記事の639×650×1010mm（幅×奥行×高さ）と一致。2026-12-18 確認。"
+  },
+  "Panasonic NR-C37WS2": {
+    "asin": "B0FR8ZC34P",
+    "amazonTitle": "パナソニック 冷蔵庫 幅も奥行も60cm 365L 左開き NR-C37WS2L-K ストーンブラック 石目調 3ドア ナノイーX 奥まで見えるフルオープン サクッと切れる微凍結 野菜室真ん中 シャキシャキ野菜室 AIエコナビ",
+    "checkedAt": "2026-12-18",
+    "note": "記事の型番は NR-C37WS2。商品ページ https://www.amazon.co.jp/dp/B0FR8ZC34P の品番は NR-C37WS2L-K（左開き・ストーンブラック）。寸法は「60奥行き x 60幅 x 185高さ cm」で、記事の外形600×600×1850mmと一致。2026-12-18 確認。"
+  },
+  "Panasonic NR-F49EY3": {
+    "asin": "B0G646P964",
+    "amazonTitle": "パナソニック 冷蔵庫 幅65cm 490L 両開き NR-F49EY3-C マットライトベージュ 日本製 冷凍室が真ん中 AIエコナビ コンパクトBIG",
+    "checkedAt": "2026-12-18",
+    "note": "記事の型番は NR-F49EY3。商品ページ https://www.amazon.co.jp/dp/B0G646P964 の品番・メーカー型番は NR-F49EY3-C。寸法は「65奥行き x 65幅 x 185高さ cm」で、記事の外形650×650×1850mm（幅×奥行×高さ）と一致。容量欄は490L。2026-12-18 確認。"
+  },
+  "Panasonic NR-F53HV2": {
+    "asin": "B0DTPDZB2C",
+    "amazonTitle": "パナソニック 冷蔵庫 幅65cm 525L NR-F53HV2-N ヘアラインシャンパン 野菜室が真ん中 ナノイーX AIエコナビ",
+    "checkedAt": "2026-12-18",
+    "note": "記事の型番は NR-F53HV2。商品ページ https://www.amazon.co.jp/dp/B0DTPDZB2C の品番・メーカー型番は NR-F53HV2-N。寸法は「72.5奥行き x 65幅 x 185高さ cm」で、記事の外形650×725×1850mm（幅×奥行×高さ）と一致。両開き。2026-12-18 確認。"
+  },
+  "シャープ ES-X12C": {
+    "asin": "B0DJVCZPN5",
+    "amazonTitle": "シャープ ドラム式 洗濯乾燥機 洗濯12kg 乾燥6kg ハイブリッド(ヒートポンプ+サポートヒーター) 無排気乾燥方式 乾燥頻度高い方 4つの自動掃除 洗剤自動投入 節水 省エネ 幅59.6cm ES-X12C-SR 右開き クリスタルシルバー",
+    "checkedAt": "2026-12-18",
+    "note": "記事の型番は ES-X12C（左開き・右開き）。商品ページ https://www.amazon.co.jp/dp/B0DJVCZPN5 のタイトル型番は ES-X12C-SR、品番は ESX12CSR。右開き・クリスタルシルバー。寸法は「73.9奥行き x 64幅 x 111.5高さ cm」、箇条書きは幅640mm×奥行739mm×高さ1115mm。記事の640×739×1115mmと一致。ドア開放の最大奥行は125.9cmで、記事の1259mmと一致。防水パン内寸奥行540mm以上も記事と同じ。2026-12-18 確認。"
+  },
+  "シャープ SJ-MF51R": {
+    "asin": "B0GRY3H4YW",
+    "amazonTitle": "シャープ 冷蔵庫 505L 幅68.5cm 奥行薄型63cm 大容量冷凍 4人家族以上 観音開き オートクローズ ドアポケットが広い 省エネ 静音 6ドア 3種の製氷 SJ-MF51R-W ブラストホワイト",
+    "checkedAt": "2026-12-18",
+    "note": "記事の型番は SJ-MF51R。商品ページ https://www.amazon.co.jp/dp/B0GRY3H4YW のタイトル型番は SJ-MF51R-W、品番は SJMF51RW。寸法は「63奥行き x 68.5幅 x 183.8高さ cm」、箇条書きは幅685mm×奥行630mm×高さ1838mm。記事の外形685×630×1838mmと一致。最小必要設置スペースは幅695mm×奥行637mm×高さ1888mmで、記事の最小設置と同じ。両開き。2026-12-18 確認。"
+  },
+  "日立 BD-STX130M": {
+    "asin": "B0FNVGVTBK",
+    "amazonTitle": "日立 ドラム式洗濯乾燥機 本体幅60cm 洗濯13kg 乾燥7kg 左開き BD-STX130ML W ホワイト",
+    "checkedAt": "2026-12-18",
+    "note": "記事の型番は BD-STX130M（左開き・右開き）。商品ページ https://www.amazon.co.jp/dp/B0FNVGVTBK の品番は BD-STX130ML W。左開き・ホワイト。寸法は「72奥行き x 63幅 x 106.5高さ cm」、箇条書きは幅630mm×奥行720mm×高さ1065mm（手掛け・排水ホース・給水ホース取付部含む）。記事の630×720×1065mmと一致。本体幅600mm、防水パン内寸奥行540mm以上も記事と同じ。2026-12-18 確認。"
+  },
+  "日立 BD-SV120M": {
+    "asin": "B0FNV5SQR4",
+    "amazonTitle": "日立 ドラム式洗濯乾燥機 本体幅60cm 洗濯12kg 乾燥6kg 左開き BD-SV120ML W ホワイト",
+    "checkedAt": "2026-12-18",
+    "note": "記事の型番は BD-SV120M（左開き・右開き）。商品ページ https://www.amazon.co.jp/dp/B0FNV5SQR4 の品番は BD-SV120ML W。左開き・ホワイト。寸法は「71.6奥行き x 63.8幅 x 106.5高さ cm」、箇条書きは幅638mm×奥行716mm×高さ1065mm。記事の638×716×1065mmと一致。本体幅600mm。2026-12-18 確認。"
+  },
+  "日立 BD-SX130M": {
+    "asin": "B0FNVGW72C",
+    "amazonTitle": "日立 ドラム式洗濯乾燥機 幅60cm 洗濯13kg 乾燥7kg 右開き BD-SX130MR H ダークグレー らくはや風アイロン 液体洗剤・柔軟剤自動投入 日本製",
+    "checkedAt": "2026-12-18",
+    "note": "記事の型番は BD-SX130M（左開き・右開き）。商品ページ https://www.amazon.co.jp/dp/B0FNVGW72C の品番は BD-SX130MR H。右開き・ダークグレー。寸法は「72奥行き x 63幅 x 106.5高さ cm」、箇条書きは幅630mm×奥行720mm×高さ1065mm。記事の630×720×1065mmと一致。左開きの単独ページは検索で見つからなかった。2026-12-18 確認。"
+  },
+  "東芝 AW-7GM4": {
+    "asin": "B0DNYRQSZF",
+    "amazonTitle": "東芝 AW-7GM4(W) ピュアホワイト [全自動洗濯機 (7.0kg)]",
+    "checkedAt": "2026-12-18",
+    "note": "記事の型番は AW-7GM4。商品ページ https://www.amazon.co.jp/dp/B0DNYRQSZF の品番・メーカー型番は AW-7GM4(W)。寸法は「56奥行き x 55.5幅 x 99高さ cm」で、記事の外形555×560×990mm（幅×奥行×高さ）と一致。2026-12-18 確認。"
   }
 }
