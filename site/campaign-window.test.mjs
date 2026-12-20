@@ -101,7 +101,8 @@ test('Worker は期限切れのキャンペーンを削り no-store にする', 
 });
 
 test('Worker は期間内の HTML を残し、キャンペーンがある間は no-store', async () => {
-  const html = `<main>${block(START, END)}</main>`;
+  // Worker は Date.now() を使う。Kindle 枠の END（2026-12-07）は実行日によって期限切れになる。
+  const html = `<main>${block('2020-01-01T00:00:00+09:00', '2099-12-31T23:59:59+09:00')}</main>`;
   const { env } = assetsReturning(html, 'text/html; charset=utf-8');
   const res = await worker.fetch(new Request('https://sunpou.nexeed-lab.com/'), env);
   const text = await res.text();
