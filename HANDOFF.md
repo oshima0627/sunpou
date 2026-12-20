@@ -1,6 +1,6 @@
 # HANDOFF
 
-最終更新: **2026-12-18**（記事56本。最新は記事55 `/single-burner/gotoku-pot-fit/`。Amazon直リンクの追加は [#77](https://github.com/oshima0627/sunpou/pull/77)（ブランチ `cursor/amazon-direct-links-2d9d`）。§2の測定は 2026-09-07 のまま。成長台帳のベースラインは 2026-10-28。⚠️ **測定そのものは古い**）（このファイルだけ読めば再開できる状態を保つ。**継ぎ足さず書き直す。履歴は git log。**）
+最終更新: **2026-12-20**（記事56本。最新は記事55 `/single-burner/gotoku-pot-fit/`。期間限定枠にインプレスグループ年末年始大感謝祭 第2弾を追加。Amazon直リンクの追加は [#77](https://github.com/oshima0627/sunpou/pull/77)。§2の測定は 2026-09-07 のまま。成長台帳のベースラインは 2026-10-28。⚠️ **測定そのものは古い**）（このファイルだけ読めば再開できる状態を保つ。**継ぎ足さず書き直す。履歴は git log。**）
 
 ---
 
@@ -24,9 +24,10 @@ Amazon の商品比較サイト「**寸法帳**」（旧称「寸法で選ぶ」
 
 | id | 終了 | リンク |
 |---|---|---|
-| `kindle-bfcm-2026` | **2026-12-07T23:59:59+09:00** | 2026-12-17時点では終了時刻を過ぎている。表示はサイト側が落とす |
+| `kindle-bfcm-2026` | **2026-12-07T23:59:59+09:00** | 終了済み。表示はサイト側が落とす |
 | `audible-premium-2026` | **2026-12-23T23:59:59+09:00** | Audible の Amazon URL |
 | `music-unlimited-2026` | **2027-01-11T23:59:59+09:00** | `https://www.amazon.co.jp/music/unlimited/?tag=sunpou-22` |
+| `impress-yearend-sale-2-2026` | **2026-12-27T23:59:59+09:00** | `https://www.amazon.co.jp/b?node=223982038051&tag=sunpou-22`。開始は **2026-12-21T00:00:00+09:00**。公式ページ（2026-12-20取得）で名称・期間・「本ページに記載のタイトルのみ」を確認済み |
 
 Kindle の開始日、Music Unlimited の年と時刻は **未検証**（HANDOFF 2026-12-03 の注記のまま）。
 
@@ -39,7 +40,7 @@ Kindle の開始日、Music Unlimited の年と時刻は **未検証**（HANDOFF
 ## 3. 次にやること
 
 1. **測定**（`/measure`）。2026-09-07 から空いている
-2. Amazon直リンク（2026-12-18、[#77](https://github.com/oshima0627/sunpou/pull/77)）。洗濯機・冷蔵庫で、商品ページの型番と外形が一致した15キーを `site/content/amazon-products.json` に足した。検索のまま残した型番と、`B0FN3QH4NX`（CB-SL-1。商品名「-」は title のブランド欄が空なだけで、ページの型番と 328×275×84mm は一致。差し替えなし）の理由は、そのPR本文。キャンペーン枠は未変更
+2. Amazon直リンク（2026-12-18、[#77](https://github.com/oshima0627/sunpou/pull/77)）。洗濯機・冷蔵庫で、商品ページの型番と外形が一致した15キーを `site/content/amazon-products.json` に足した。検索のまま残した型番と、`B0FN3QH4NX`（CB-SL-1。商品名「-」は title のブランド欄が空なだけで、ページの型番と 328×275×84mm は一致。差し替えなし）の理由は、そのPR本文。キャンペーン枠は 2026-12-20 にインプレス第2弾を追加済み
 3. 記事55の次候補（`docs/article-55-…` §6）: 収納サイズの合計と荷室／ローテーブルとツーバーナー外形／内径が文章に無いバーナー
 4. 記事54の次候補: 手掛けの出幅が本文で揃った型番／水栓の高さ／ES-GE5K の設置幅640mmの条件
 5. タイトル短縮は上位3ページだけ（`cassette-konro/erabikata`、`kyatatsu/tenban-takasa`、`cassette-konro/bombe-honsuu`）。一斉には変えない

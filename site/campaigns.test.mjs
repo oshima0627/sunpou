@@ -19,9 +19,9 @@ const URLS = [
   'https://www.amazon.co.jp/b?node=203868063051&tag=sunpou-22',
 ];
 
-test('本番データはKindle4件にAudibleとMusicを足し、tagと条件を満たす', () => {
+test('本番データはKindle4件にAudibleとMusicとインプレスを足し、tagと条件を満たす', () => {
   const campaigns = loadCampaigns(raw, site.associateTag);
-  assert.equal(campaigns.length, 3);
+  assert.equal(campaigns.length, 4);
   const c = campaigns[0];
   assert.equal(c.id, 'kindle-bfcm-2026');
   assert.equal(c.endAt, END);
@@ -47,10 +47,21 @@ test('本番データはKindle4件にAudibleとMusicを足し、tagと条件を�
   assert.equal(fragment.includes('誰でも'), false);
   const audible = campaigns.find((x) => x.id === 'audible-premium-2026');
   const music = campaigns.find((x) => x.id === 'music-unlimited-2026');
+  const impress = campaigns.find((x) => x.id === 'impress-yearend-sale-2-2026');
   assert.equal(audible.endAt, '2026-12-23T23:59:59+09:00');
   assert.equal(music.endAt, '2027-01-11T23:59:59+09:00');
+  assert.equal(impress.startAt, '2026-12-21T00:00:00+09:00');
+  assert.equal(impress.endAt, '2026-12-27T23:59:59+09:00');
+  assert.equal(deadlineNeedle(impress.endAt), '2026年12月27日（日）23:59');
   assert.equal(audible.items[0].href, 'https://www.amazon.co.jp/b/ref=adbl_JP_as_0068?ie=UTF8&node=5816607051&tag=sunpou-22');
   assert.equal(music.items[0].href, 'https://www.amazon.co.jp/music/unlimited/?tag=sunpou-22');
+  assert.equal(impress.items[0].href, 'https://www.amazon.co.jp/b?node=223982038051&tag=sunpou-22');
+  assert.equal(new URL(impress.items[0].href).searchParams.get('tag'), 'sunpou-22');
+  assert.equal(impress.title, 'インプレスグループ年末年始大感謝祭 第2弾のご案内');
+  assert.equal(impress.items[0].label, '対象タイトルが499円均一');
+  assert.equal(impress.items[0].note.includes('対象は公式ページ掲載タイトルのみ'), true);
+  assert.equal(fragment.includes('impress-yearend-sale-2-2026'), true);
+  assert.equal(fragment.includes('誰でも'), false);
   assert.equal(fragment.includes('30日間無料体験とは併用できません'), true);
   assert.equal(fragment.includes('月額1,500円の自動更新'), true);
   assert.equal(fragment.includes('新規会員登録のみ'), true);
@@ -71,8 +82,11 @@ test('キャンペーンごとに終わり、全部終わると枠ごと消え�
   const campaigns = loadCampaigns(raw, site.associateTag);
   const during = renderCampaignFragment(campaigns, DURING);
   const dec8 = Date.parse('2026-12-08T00:00:00+09:00');
+  const dec21 = Date.parse('2026-12-21T00:00:00+09:00');
   const dec23 = Date.parse('2026-12-23T23:59:59+09:00');
   const dec24 = Date.parse('2026-12-24T00:00:00+09:00');
+  const dec27 = Date.parse('2026-12-27T23:59:59+09:00');
+  const dec28 = Date.parse('2026-12-28T00:00:00+09:00');
   const jan11 = Date.parse('2027-01-11T23:59:59+09:00');
   const jan12 = Date.parse('2027-01-12T00:00:00+09:00');
 
@@ -81,30 +95,52 @@ test('キャンペーンごとに終わり、全部終わると枠ごと消え�
   assert.equal(atKindleEnd.includes('kindle-bfcm-2026'), true);
   assert.equal(atKindleEnd.includes('audible-premium-2026'), true);
   assert.equal(atKindleEnd.includes('music-unlimited-2026'), true);
+  assert.equal(atKindleEnd.includes('impress-yearend-sale-2-2026'), false);
 
   const afterKindle = applyCampaignWindow(`<main>${during}</main>`, dec8);
   assert.equal(afterKindle.includes('kindle-bfcm-2026'), false);
   assert.equal(afterKindle.includes('最大80%OFF'), false);
   assert.equal(afterKindle.includes('audible-premium-2026'), true);
   assert.equal(afterKindle.includes('music-unlimited-2026'), true);
+  assert.equal(afterKindle.includes('impress-yearend-sale-2-2026'), false);
   assert.equal(afterKindle.includes('<!--campaign-->'), true);
   const builtDec8 = renderCampaignFragment(campaigns, dec8);
   assert.equal(builtDec8.includes('kindle-bfcm-2026'), false);
   assert.equal(builtDec8.includes('audible-premium-2026'), true);
+  assert.equal(builtDec8.includes('impress-yearend-sale-2-2026'), true);
+
+  const atImpressStart = applyCampaignWindow(`<main>${during}</main>`, dec21);
+  assert.equal(atImpressStart.includes('impress-yearend-sale-2-2026'), true);
+  assert.equal(atImpressStart.includes('tag=sunpou-22'), true);
+  assert.equal(atImpressStart.includes('対象タイトルが499円均一'), true);
 
   const atAudibleEnd = applyCampaignWindow(`<main>${during}</main>`, dec23);
   assert.equal(atAudibleEnd.includes('audible-premium-2026'), true);
   assert.equal(atAudibleEnd.includes('kindle-bfcm-2026'), false);
+  assert.equal(atAudibleEnd.includes('impress-yearend-sale-2-2026'), true);
   const afterAudible = applyCampaignWindow(`<main>${during}</main>`, dec24);
   assert.equal(afterAudible.includes('audible-premium-2026'), false);
   assert.equal(afterAudible.includes('30日間無料体験'), false);
   assert.equal(afterAudible.includes('music-unlimited-2026'), true);
+  assert.equal(afterAudible.includes('impress-yearend-sale-2-2026'), true);
   const builtDec24 = renderCampaignFragment(campaigns, dec24);
   assert.equal(builtDec24.includes('audible-premium-2026'), false);
   assert.equal(builtDec24.includes('music-unlimited-2026'), true);
+  assert.equal(builtDec24.includes('impress-yearend-sale-2-2026'), true);
+
+  const atImpressEnd = applyCampaignWindow(`<main>${during}</main>`, dec27);
+  assert.equal(atImpressEnd.includes('impress-yearend-sale-2-2026'), true);
+  const afterImpress = applyCampaignWindow(`<main>${during}</main>`, dec28);
+  assert.equal(afterImpress.includes('impress-yearend-sale-2-2026'), false);
+  assert.equal(afterImpress.includes('対象タイトルが499円均一'), false);
+  assert.equal(afterImpress.includes('music-unlimited-2026'), true);
+  const builtDec28 = renderCampaignFragment(campaigns, dec28);
+  assert.equal(builtDec28.includes('impress-yearend-sale-2-2026'), false);
+  assert.equal(builtDec28.includes('music-unlimited-2026'), true);
 
   const atMusicEnd = applyCampaignWindow(`<main>${during}</main>`, jan11);
   assert.equal(atMusicEnd.includes('music-unlimited-2026'), true);
+  assert.equal(atMusicEnd.includes('impress-yearend-sale-2-2026'), false);
   const afterAll = applyCampaignWindow(`<main>${during}</main>`, jan12);
   assert.equal(afterAll.includes('<!--campaign-->'), false);
   assert.equal(afterAll.includes('data-campaign'), false);
@@ -123,6 +159,18 @@ test('開始前のビルドには残るが、配信ではそのキャンペー�
   const served = applyCampaignWindow(`<main>${fragment}</main>`, before);
   assert.equal(served.includes('kindle-bfcm-2026'), false);
   assert.equal(served.includes('audible-premium-2026'), true);
+  assert.equal(fragment.includes('impress-yearend-sale-2-2026'), true);
+  assert.equal(served.includes('impress-yearend-sale-2-2026'), false);
+
+  const impress = campaigns.find((x) => x.id === 'impress-yearend-sale-2-2026');
+  const beforeImpress = Date.parse('2026-12-20T23:59:59+09:00');
+  const impressFragment = renderCampaignFragment(campaigns, beforeImpress);
+  assert.equal(impressFragment.includes('impress-yearend-sale-2-2026'), true);
+  assert.equal(inWindow(impress.startAt, impress.endAt, beforeImpress), false);
+  const servedBeforeImpress = applyCampaignWindow(`<main>${impressFragment}</main>`, beforeImpress);
+  assert.equal(servedBeforeImpress.includes('impress-yearend-sale-2-2026'), false);
+  assert.equal(servedBeforeImpress.includes('audible-premium-2026'), true);
+  assert.equal(servedBeforeImpress.includes('music-unlimited-2026'), true);
 });
 
 test('別タグや価格つき端末セールはビルドが落とす', () => {
