@@ -14,7 +14,7 @@ Amazon の商品比較サイト「**寸法帳**」（旧称「寸法で選ぶ」
 | 公開URL | **https://sunpou.nexeed-lab.com/** |
 | リポジトリ | `github.com/oshima0627/sunpou`（**`main` が本番**。push すると Cloudflare Workers Builds がデプロイ） |
 | ソース | `site/`（Root directory は `/site`） |
-| 記事 | **57本**。最新は **記事56 `/washer/faucet-height-fit/`（2026-12-21）** → `docs/article-56-washer-faucet-height-fit.md`。公式の蛇口高さを、想定の水栓1050／1100／1150／1200mmと比べた。ドラム9機種。1200mmで壁ピタ不要は5機種。1150mmは2機種。1100mmと1050mmは0機種。NA-LX129FLは1390mmで、1200mmに190mm足りない。不要高さとホース含む高さの差は85〜330mm。冷蔵庫のカウンターはみ出しとドア前方の通路は不採用。検索ボリュームは未取得（仮説）。Amazon直リンクは NA-LX129FL-W、NA-SD10UBL-W、ES-X12C。`afbody: none`。検算は `tools/check-article-56.py`。直前は記事55 `/single-burner/gotoku-pot-fit/` |
+| 記事 | **57本**。最新は **記事56 `/washer/faucet-height-fit/`（2026-12-21）** → `docs/article-56-washer-faucet-height-fit.md`。公式の蛇口高さを、想定の水栓1050／1100／1150／1200mmと比べた。ドラム9機種。1200mmで壁ピタ不要は5機種。1150mmは2機種。1100mmと1050mmは0機種。NA-LX129FLは1390mmで、1200mmに190mm足りない。不要高さとホース含む高さの差は85〜330mm。冷蔵庫のカウンターはみ出しとドア前方の通路は不採用。検索ボリュームは未取得（仮説）。Amazon直リンクは NA-LX129FL-W、NA-SD10UBL-W、ES-X12C。`afbody: none`。検算は `tools/check-article-56.py`。PR は [#79](https://github.com/oshima0627/sunpou/pull/79)。直前は記事55 `/single-burner/gotoku-pot-fit/` |
 | 運営者 | 大島 直孝 / info@nexeed-lab.com |
 | X | **@sunpou_lab**（予約は 2026-09-18 まで。当時フォロワー0） |
 
