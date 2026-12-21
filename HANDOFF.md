@@ -1,6 +1,6 @@
 # HANDOFF
 
-最終更新: **2026-12-20**（記事56本。最新は記事55 `/single-burner/gotoku-pot-fit/`。期間限定枠にインプレスグループ年末年始大感謝祭 第2弾を追加。Amazon直リンクの追加は [#77](https://github.com/oshima0627/sunpou/pull/77)。§2の測定は 2026-09-07 のまま。成長台帳のベースラインは 2026-10-28。⚠️ **測定そのものは古い**）（このファイルだけ読めば再開できる状態を保つ。**継ぎ足さず書き直す。履歴は git log。**）
+最終更新: **2026-12-21**（記事57本。最新は記事56 `/washer/faucet-height-fit/`。期間限定枠のインプレス第2弾は 2026-12-20 追加。Amazon直リンクの追加は [#77](https://github.com/oshima0627/sunpou/pull/77)。§2の測定は 2026-09-07 のまま。成長台帳のベースラインは 2026-10-28。⚠️ **測定そのものは古い**）（このファイルだけ読めば再開できる状態を保つ。**継ぎ足さず書き直す。履歴は git log。**）
 
 ---
 
@@ -14,7 +14,7 @@ Amazon の商品比較サイト「**寸法帳**」（旧称「寸法で選ぶ」
 | 公開URL | **https://sunpou.nexeed-lab.com/** |
 | リポジトリ | `github.com/oshima0627/sunpou`（**`main` が本番**。push すると Cloudflare Workers Builds がデプロイ） |
 | ソース | `site/`（Root directory は `/site`） |
-| 記事 | **56本**。最新は **記事55 `/single-burner/gotoku-pot-fit/`（2026-12-17）** → `docs/article-55-single-burner-gotoku-pot-fit.md`。五徳の外径と内径がある3機種に、ポットの公表直径6つを当てた。18組のうち載るのは5組。120mmが載るのは ST-310 だけ（余り10mm）。SOD-300S は8mm、SOD-320 は14mmはみ出す。128mmの余りは2mm。101mmは3機種とも載る。小さすぎは0組（内径まで最短41mm）。底径の語は未掲載。ST-340 の推奨上限190mmはゴトク130mmより60mm大きい。収納サイズの荷室と、ローテーブル×ツーバーナーは見送り。検索ボリュームは未取得（仮説）。Amazon直リンクは載せていない。`afbody: none`。`bounty: outdoor`。検算は `tools/check-article-55.py`。PR は [#76](https://github.com/oshima0627/sunpou/pull/76)。直前は記事54 `/washer/vertical-door-width-fit/` |
+| 記事 | **57本**。最新は **記事56 `/washer/faucet-height-fit/`（2026-12-21）** → `docs/article-56-washer-faucet-height-fit.md`。公式の蛇口高さを、想定の水栓1050／1100／1150／1200mmと比べた。ドラム9機種。1200mmで壁ピタ不要は5機種。1150mmは2機種。1100mmと1050mmは0機種。NA-LX129FLは1390mmで、1200mmに190mm足りない。不要高さとホース含む高さの差は85〜330mm。冷蔵庫のカウンターはみ出しとドア前方の通路は不採用。検索ボリュームは未取得（仮説）。Amazon直リンクは NA-LX129FL-W、NA-SD10UBL-W、ES-X12C。`afbody: none`。検算は `tools/check-article-56.py`。PR は [#79](https://github.com/oshima0627/sunpou/pull/79)。直前は記事55 `/single-burner/gotoku-pot-fit/` |
 | 運営者 | 大島 直孝 / info@nexeed-lab.com |
 | X | **@sunpou_lab**（予約は 2026-09-18 まで。当時フォロワー0） |
 
@@ -40,24 +40,23 @@ Kindle の開始日、Music Unlimited の年と時刻は **未検証**（HANDOFF
 ## 3. 次にやること
 
 1. **測定**（`/measure`）。2026-09-07 から空いている
-2. Amazon直リンク（2026-12-18、[#77](https://github.com/oshima0627/sunpou/pull/77)）。洗濯機・冷蔵庫で、商品ページの型番と外形が一致した15キーを `site/content/amazon-products.json` に足した。検索のまま残した型番と、`B0FN3QH4NX`（CB-SL-1。商品名「-」は title のブランド欄が空なだけで、ページの型番と 328×275×84mm は一致。差し替えなし）の理由は、そのPR本文。キャンペーン枠は 2026-12-20 にインプレス第2弾を追加済み
-3. 記事55の次候補（`docs/article-55-…` §6）: 収納サイズの合計と荷室／ローテーブルとツーバーナー外形／内径が文章に無いバーナー
-4. 記事54の次候補: 手掛けの出幅が本文で揃った型番／水栓の高さ／ES-GE5K の設置幅640mmの条件
+2. Amazon直リンク（2026-12-18、[#77](https://github.com/oshima0627/sunpou/pull/77)）。洗濯機・冷蔵庫で、商品ページの型番と外形が一致した15キーを台帳に足した。記事56で使った3キーは 2026-12-21 に再確認済み
+3. 記事56の次候補（`docs/article-56-…` §6）: 手掛けの出幅／ES-GE5K の設置幅640mm／縦型の壁ピタmm／冷蔵庫ドア前方の別定義
+4. 記事55の次候補: 収納サイズの合計と荷室／ローテーブルとツーバーナー外形／内径が文章に無いバーナー
 5. タイトル短縮は上位3ページだけ（`cassette-konro/erabikata`、`kyatatsu/tenban-takasa`、`cassette-konro/bombe-honsuu`）。一斉には変えない
 6. クーラーボックスの本数記事は増やさない
 
-## 4. 記事55で残した未検証
+## 4. 記事56で残した未検証
 
-- クッカー6つの底径。底が公表直径より小さいか
-- 爪の厚み、風、実際に置いた傾き
-- 水や食材を入れた合計が耐荷重5kgを超えるか
-- GS-100R2 の φ106mm を五徳外径と読むこと（ページはゴトク径と書いていない）
-- MG-142 は φ76.2 だが直火禁止。判定に入れていない
-- E-104 の φ120 が取手を含むか。SOD-460 の 144×144mm を直径と読むこと
-- カタログのチタンポット1100は158mm。現行ページの156mmを採用し、158mmは使っていない
-- ST-340・P-153・SOD-311・CB-JCB・ST-350・GS-1000 の五徳内径
+- 実住宅の設置面から蛇口まで。防水パンの底、かさ上げ
+- 蛇口の形と壁からの出幅
+- 東芝カタログ2026-04の108cm／120cmと、設置ページの1000／1120の差。主判定は設置ページ
+- TW-137XP6 の型番専用の据付説明書。設置チェックの122cmは表の見出しに型番が無い
+- 縦型の壁ピタmm（パナソニック FA、シャープ縦型、日立縦型）
+- 東芝カタログの1220mmを AW-12DPB6 に使うか
+- 1050／1100／1150／1200を住宅の標準と見なすこと
 - 検索ボリューム
-- Amazon直リンク。ST-310 と SCS-008T は型番は見えたが、記事の五徳内外径と φ120 は商品ページに無かった
+- Amazon直リンク以外の型番。蛇口の条件は商品ページに無かった
 
 ## 5. 判断待ち
 
@@ -85,9 +84,9 @@ Kindle の開始日、Music Unlimited の年と時刻は **未検証**（HANDOFF
 
 ```bash
 cd site && npm run build
-python3 tools/check-article-55.py
-python3 tools/figures/build.py single-burner-gotoku-pot-fit-eyecatch
-python3 tools/figures/photo_eyecatch.py single-burner-gotoku-pot-fit
+python3 tools/check-article-56.py
+python3 tools/figures/build.py washer-faucet-height-fit-eyecatch
+python3 tools/figures/photo_eyecatch.py washer-faucet-height-fit
 python3 tools/make-card-thumbs.py
 ```
 
@@ -95,7 +94,7 @@ python3 tools/make-card-thumbs.py
 
 | ファイル | 中身 |
 |---|---|
-| `docs/article-55-single-burner-gotoku-pot-fit.md` | 最新記事の出典・検算・未検証 |
+| `docs/article-56-washer-faucet-height-fit.md` | 最新記事の出典・検算・未検証 |
 | `docs/growth-ledger.md` | 変更履歴。ベースラインは 2026-10-28 |
 | `docs/measurement-2026-09-07.md` | 測定の最新 |
 | `specs/article-contract.md` | 公開の二値基準 |
