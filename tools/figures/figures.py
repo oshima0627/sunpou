@@ -1944,6 +1944,31 @@ POT120 = [
 ]
 
 
+FAUCET_BARS = [
+    # 製品, 水栓1200mmに対する不足
+    ("ES-10L2", 15),
+    ("NA-SD10UBL", 100),
+    ("NA-LX123FL", 100),
+    ("NA-LX129FL", 190),
+]
+
+
+def washer_faucet_height_fit_eyecatch(f):
+    """水栓1200mmで壁ピタ不要は5機種。NA-LX129FLは190mm足りない。"""
+    f.header("1200mmで不要は5機種",
+             "LX129は190mm足りない。1150mmは2機種",
+             key="5", key_label="1200mmで不要", key_unit="機種")
+
+    x0, sc, top, rh = 460, 2.2, 186, 78
+    ys = f.rows(len(FAUCET_BARS), top=top, rh=rh, highlight=3)
+    for (name, n), y in zip(FAUCET_BARS, ys):
+        f.bar(x0, y + 24, n * sc, 22, WARNB, WARN, NAVY, 2, radius=0.3)
+        f.text(58, y + 18, 380, 28, name, 18, INK, bold=True)
+        f.text(x0 + n * sc + 12, y + 18, 180, 28, f"{n}mm足りない", 18, NAVY, bold=True)
+
+    f.footer("棒は公式の不要高さから、水栓1200mmを引いた不足です。")
+
+
 def single_burner_gotoku_pot_fit_eyecatch(f):
     """直径120mmが載るのは1機種。余り10mm。8mmと14mmははみ出す。"""
     f.header("120mmが載るのは1機種",
@@ -1978,6 +2003,7 @@ def sleeping_bag_height_limit_fit_eyecatch(f):
 
 
 ORDER = [
+    "washer-faucet-height-fit-eyecatch",
     "single-burner-gotoku-pot-fit-eyecatch",
     "washer-vertical-door-width-fit-eyecatch",
     "sleeping-bag-height-limit-fit-eyecatch",
@@ -2049,6 +2075,7 @@ ORDER = [
 ]
 
 FIGURES = {
+    "washer-faucet-height-fit-eyecatch": washer_faucet_height_fit_eyecatch,
     "single-burner-gotoku-pot-fit-eyecatch": single_burner_gotoku_pot_fit_eyecatch,
     "washer-vertical-door-width-fit-eyecatch": washer_vertical_door_width_fit_eyecatch,
     "sleeping-bag-height-limit-fit-eyecatch": sleeping_bag_height_limit_fit_eyecatch,
