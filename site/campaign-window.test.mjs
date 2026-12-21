@@ -37,6 +37,21 @@ test('終了ちょうどは表示、2026-12-08 00:00:00 JST は非表示', () =>
   assert.equal(inWindow(START, END, Date.parse(START) - 1), false);
 });
 
+test('ダッシュエックス文庫枠は開始ちょうどから終了ちょうどまで', () => {
+  const start = '2026-12-22T00:00:00+09:00';
+  const end = '2027-01-04T23:59:59+09:00';
+  const endMs = Date.parse(end);
+  const after = Date.parse('2027-01-05T00:00:00+09:00');
+  assert.equal(inWindow(start, end, Date.parse(start) - 1), false);
+  assert.equal(inWindow(start, end, Date.parse(start)), true);
+  assert.equal(inWindow(start, end, endMs), true);
+  assert.equal(inWindow(start, end, endMs + 1), false);
+  assert.equal(inWindow(start, end, after), false);
+  assert.equal(after - endMs, 1000);
+  assert.equal(includeAtBuild(end, endMs), true);
+  assert.equal(includeAtBuild(end, after), false);
+});
+
 test('タイムゾーンなしや Z は読まない', () => {
   assert.ok(Number.isNaN(parseCampaignInstant('2026-12-07T23:59:59Z')));
   assert.ok(Number.isNaN(parseCampaignInstant('2026-12-07T23:59:59')));
