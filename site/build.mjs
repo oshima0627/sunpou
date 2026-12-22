@@ -398,7 +398,10 @@ embedRakutenWidgets();
 // 画像の転送量を減らす後処理（一覧サムネの差し替え・ヒーローの fetchpriority）。
 await import('./img-cards.mjs');
 
+// 案A（モダン図鑑・即検索型）。記事本文・URL・SEO は触らず、骨格と検索索引だけ載せる。
+await import('./ui-plan-a.mjs');
+
 // 期間限定キャンペーン（content/campaigns.json）。終了済みは出さない。
-// 本文カラムの末尾だけ。左右レールには置かない。
+// トップはカテゴリ格子・用途チップの直下。記事は本文カラムの末尾。左右レールには置かない。
 const { embedCampaigns } = await import('./campaigns.mjs');
 embedCampaigns(path.join(ROOT, 'dist'));

@@ -1,5 +1,6 @@
 // 期間限定キャンペーンの読み込み・HTML化・dist への差し込み。
-// データは content/campaigns.json。左右レールには置かない（本文カラムの末尾だけ）。
+// データは content/campaigns.json。左右レールには置かない。
+// トップは <!--campaign-slot-->（カテゴリ格子・用途チップの直下）。記事は本文カラムの末尾。
 import fs from 'node:fs';
 import path from 'node:path';
 import { includeAtBuild, parseCampaignInstant } from './campaign-window.mjs';
@@ -258,7 +259,11 @@ export function embedCampaigns(distDir, options = {}) {
     let next = null;
     let label = null;
     if (file === home) {
-      next = insertBefore(html, '</main>', fragment, 'トップ');
+      if (html.includes('<!--campaign-slot-->')) {
+        next = html.replace('<!--campaign-slot-->', fragment);
+      } else {
+        next = insertBefore(html, '</main>', fragment, 'トップ');
+      }
       label = 'トップ';
     } else if (html.includes('property="og:type" content="article"')) {
       const rel = path.relative(distDir, file);
