@@ -10,24 +10,30 @@
       "kicker": "期間限定",
       "title": "Kindle の期間限定のご案内",
       "until": "2026年12月7日（月）23:59まで",
+      "highlight": "最初の3か月99円ほか",
+      "ctaLabel": "キャンペーンを見る →",
       "items": [
         {
           "label": "Kindle+（旧Kindle Unlimited）最初の3か月99円",
+          "highlight": "最初の3か月99円",
           "href": "https://www.amazon.co.jp/kindle-dbs/hz/subscribe/ku/ref=abptr_tw_s_ajpk_jp_kuhve_BFCM26_11201207?tag=sunpou-22",
           "note": "2026年12月7日（月）23:59まで。通常月額980円・自動更新。対象かどうかはログイン後の登録画面により異なります。"
         },
         {
           "label": "Kindle本ブラックフライデーセール 最大80%OFF",
+          "highlight": "最大80%OFF",
           "href": "https://www.amazon.co.jp/amz-books/book-deals/?_encoding=UTF8&node=224494087051&tag=sunpou-22",
           "note": "2026年12月7日（月）23:59まで。"
         },
         {
           "label": "Kindle本 50%ポイント還元",
+          "highlight": "50%ポイント還元",
           "href": "https://www.amazon.co.jp/amz-books/book-deals/?_encoding=UTF8&node=224493902051&tag=sunpou-22",
           "note": "2026年12月7日（月）23:59まで。"
         },
         {
           "label": "Kindle端末セール（事前公開・セール会場）",
+          "highlight": "端末セール会場",
           "href": "https://www.amazon.co.jp/b?node=203868063051&tag=sunpou-22",
           "note": "2026年12月7日（月）23:59まで。価格は変動するため、金額は公式のセール会場で確認してください。",
           "noPrice": true
@@ -43,6 +49,8 @@
       "kicker": "期間限定",
       "title": "Audible の期間限定のご案内",
       "until": "2026年12月23日（水）23:59まで",
+      "highlight": "3か月 月額99円＋500円分",
+      "ctaLabel": "キャンペーンを見る →",
       "items": [
         {
           "label": "Audibleプレミアムプラン 最初の3か月月額99円（500円分のギフトカード付き）",
@@ -61,6 +69,8 @@
       "kicker": "期間限定",
       "title": "Amazon Music Unlimited の期間限定のご案内",
       "until": "2027年1月11日（月）23:59まで",
+      "highlight": "最初の3か月 0円",
+      "ctaLabel": "キャンペーンを見る →",
       "items": [
         {
           "label": "Amazon Music Unlimited 個人プラン 最初の3か月0円",
@@ -78,6 +88,8 @@
       "kicker": "期間限定",
       "title": "インプレスグループ年末年始大感謝祭 第2弾のご案内",
       "until": "2026年12月27日（日）23:59まで",
+      "highlight": "対象 499円均一",
+      "ctaLabel": "キャンペーンを見る →",
       "items": [
         {
           "label": "対象タイトルが499円均一",
@@ -95,6 +107,8 @@
       "kicker": "期間限定",
       "title": "集英社ダッシュエックス文庫創刊12周年記念キャンペーンのご案内",
       "until": "2027年1月4日（月）23:59まで",
+      "highlight": "最大70%OFF",
+      "ctaLabel": "キャンペーンを見る →",
       "items": [
         {
           "label": "対象作品が最大70%OFF",

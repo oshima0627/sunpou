@@ -1,11 +1,13 @@
 // 期間限定キャンペーンの読み込み・HTML化・dist への差し込み。
 // データは content/campaigns.json。左右レールには置かない。
-// トップは <!--campaign-slot-->（カテゴリ格子・用途チップの直下）。記事は本文カラムの末尾。
+// トップと記事は PR カードを本文のあいだに1件ずつ散らす。連続配置はしない。
 import fs from 'node:fs';
 import path from 'node:path';
 import { includeAtBuild, parseCampaignInstant } from './campaign-window.mjs';
 
 const WEEKDAY = { Sun: '日', Mon: '月', Tue: '火', Wed: '水', Thu: '木', Fri: '金', Sat: '土' };
+const DEFAULT_CTA = 'キャンペーンを見る →';
+const HOME_FEATURED_UL = '<ul class="article-list article-list--compact">';
 
 // ページ内スクリプト。inWindow と同じ境界（start <= now <= end）。
 // 初期状態は aside の hidden。期限外は要素ごと消す。期限切れのキャッシュが一瞬も見えないようにする。
@@ -31,20 +33,32 @@ const CLIENT_SCRIPT =
 const CAMPAIGN_STYLE =
   '<style data-campaign-style>' +
   '.campaign[hidden]{display:none !important}' +
-  '.campaign{box-sizing:border-box;width:100%;margin:1.75rem 0 0;padding:.85rem 1rem .95rem;' +
-  'border:1px solid var(--line,#e4e7ec);border-left:4px solid var(--navy,#014172);' +
-  'border-radius:8px;background:var(--surface,#f5f6f8);color:var(--fg,#434347)}' +
-  '.campaign__badge{display:inline-block;margin:0 0 .35rem;padding:0 .4em;border:1px solid #c9992c;' +
+  '.campaign{box-sizing:border-box;width:100%;max-width:100%;margin:1.15rem 0;padding:1rem 1.05rem 1.05rem;' +
+  'border:1px solid var(--line,#e4e7ec);border-left:4px solid var(--navy,#1f3a5f);' +
+  'border-radius:14px;background:#fff;color:var(--fg,#434347);overflow-wrap:anywhere}' +
+  '.campaign__meta{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem .5rem;margin:0 0 .55rem}' +
+  '.campaign__badge{display:inline-block;margin:0;padding:.08rem .45em;border:1px solid #c9992c;' +
   'border-radius:3px;font-size:.68rem;font-weight:700;letter-spacing:.04em;color:#7a4a00;line-height:1.6}' +
-  '.campaign__kicker{margin:0;font-size:.75rem;letter-spacing:.04em;color:var(--muted-on-surface,#5c636e)}' +
-  '.campaign__title{margin:.15rem 0 .2rem;font-size:1rem;font-weight:700;line-height:1.5;color:var(--fg-strong,#333)}' +
-  '.campaign__until{margin:0;font-size:.85rem;color:var(--muted-on-surface,#5c636e)}' +
-  '.campaign ul,.post .campaign ul{list-style:none;margin:.65rem 0 0;padding:0}' +
-  '.campaign li,.post .campaign li{margin:0;padding:.6rem 0 0}' +
-  '.campaign li+li,.post .campaign li+li{margin-top:.6rem;padding-top:.6rem;border-top:1px solid var(--line,#e4e7ec)}' +
+  '.campaign__kicker,.campaign__until{display:inline-block;margin:0;padding:.08rem .5rem;border-radius:999px;' +
+  'font-size:.72rem;font-weight:700;line-height:1.5}' +
+  '.campaign__kicker{background:#fff4dc;color:#8a5a00}' +
+  '.campaign__until{background:#eef3f8;color:#1f3a5f}' +
+  '.campaign__highlight{margin:.15rem 0 .35rem;font-size:1.45rem;font-weight:800;line-height:1.3;' +
+  'color:var(--navy,#1f3a5f);letter-spacing:.01em}' +
+  '.campaign__title{margin:0 0 .7rem;font-size:.95rem;font-weight:700;line-height:1.5;color:var(--fg-strong,#333)}' +
+  '.campaign__cta{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;' +
+  'min-height:44px;margin:.15rem 0 .55rem;padding:.55rem 1.15rem;border-radius:999px;' +
+  'background:var(--amazon,#ff9900);border:1px solid #e08800;color:var(--amazon-ink,#1a1408);' +
+  'font-size:.95rem;font-weight:800;text-decoration:none;line-height:1.3}' +
+  '.campaign__cta:hover{filter:brightness(.97);text-decoration:none}' +
+  '.campaign ul,.post .campaign ul{list-style:none;margin:.35rem 0 0;padding:0}' +
+  '.campaign li,.post .campaign li{margin:0;padding:.7rem 0 0}' +
+  '.campaign li+li,.post .campaign li+li{margin-top:.7rem;padding-top:.7rem;border-top:1px solid var(--line,#e4e7ec)}' +
   '.campaign p,.post .campaign p{margin:0;font-size:.9rem;line-height:1.6}' +
-  '.post .campaign p.campaign__note,.campaign p.campaign__note{margin:.25rem 0 0;font-size:.82rem;' +
+  '.post .campaign p.campaign__note,.campaign p.campaign__note{margin:.15rem 0 0;font-size:.8rem;' +
   'line-height:1.6;color:var(--muted-on-surface,#5c636e)}' +
+  '.article-list+.article-list{margin-top:0}' +
+  '.article-list+.article-list>li:first-child{border-top:0}' +
   '</style>';
 
 export function escHtml(s) {
@@ -84,11 +98,37 @@ export function deadlineNeedle(endIso) {
   return `${parts.year}年${month}月${day}日（${weekday}）${parts.hour}:${parts.minute}`;
 }
 
+/** カード見出し用の短い終了日。例: 12/23まで */
+export function shortUntil(endIso) {
+  const ms = parseCampaignInstant(endIso);
+  if (!Number.isFinite(ms)) {
+    throw new Error(`endAt が ISO 8601（+09:00、秒まで）ではありません: ${endIso}`);
+  }
+  const parts = Object.fromEntries(
+    new Intl.DateTimeFormat('en-US', {
+      timeZone: 'Asia/Tokyo',
+      month: 'numeric',
+      day: 'numeric',
+    })
+      .formatToParts(new Date(ms))
+      .map((p) => [p.type, p.value]),
+  );
+  return `${Number(parts.month)}/${Number(parts.day)}まで`;
+}
+
 function requireText(value, label) {
   if (typeof value !== 'string' || !value.trim()) {
     throw new Error(`${label} が空です`);
   }
   return value;
+}
+
+function optionalText(value, label) {
+  if (value == null || value === '') return '';
+  if (typeof value !== 'string' || !value.trim()) {
+    throw new Error(`${label} が空です`);
+  }
+  return value.trim();
 }
 
 function assertAmazonHref(href, associateTag, label) {
@@ -111,6 +151,27 @@ function assertNoFixedPrice(text, label) {
   if (/[¥￥円]/.test(text) || /\d+\s*[%％]/.test(text)) {
     throw new Error(`${label} は価格を書かない項目です（円・¥・割引率を含めない）`);
   }
+}
+
+function assertNoHype(text, label) {
+  if (/誰でも/.test(text)) {
+    throw new Error(`${label} に誇張表現「誰でも」があります`);
+  }
+}
+
+/** highlight が無いときは item.label、それも無ければ title。 */
+export function resolveHighlight(campaign, item) {
+  if (item && item.highlight) return item.highlight;
+  if (campaign && campaign.highlight && (!item || campaign.items.length === 1)) return campaign.highlight;
+  if (item && item.label) return item.label;
+  if (campaign && campaign.highlight) return campaign.highlight;
+  return (campaign && campaign.title) || '';
+}
+
+export function resolveCtaLabel(campaign, item) {
+  if (item && item.ctaLabel) return item.ctaLabel;
+  if (campaign && campaign.ctaLabel) return campaign.ctaLabel;
+  return DEFAULT_CTA;
 }
 
 export function loadCampaigns(raw, associateTag) {
@@ -142,64 +203,302 @@ export function loadCampaigns(raw, associateTag) {
       throw new Error(`${where}.until に「${needle}」が含まれていません（endAt と表記がずれています）`);
     }
     if (!Array.isArray(c.items) || !c.items.length) throw new Error(`${where}.items が空です`);
+    const highlight = optionalText(c.highlight, `${where}.highlight`);
+    const ctaLabel = optionalText(c.ctaLabel, `${where}.ctaLabel`);
     const items = c.items.map((item, itemIndex) => {
       const at = `${where}.items[${itemIndex}]`;
       const label = requireText(item.label, `${at}.label`);
       const href = requireText(item.href, `${at}.href`);
       const note = requireText(item.note, `${at}.note`);
+      const itemHighlight = optionalText(item.highlight, `${at}.highlight`);
+      const itemCta = optionalText(item.ctaLabel, `${at}.ctaLabel`);
       assertAmazonHref(href, associateTag, at);
       if (!note.includes(needle)) {
         throw new Error(`${at}.note に終了日時「${needle}」がありません`);
       }
-      if (item.noPrice) assertNoFixedPrice(`${label}\n${note}`, at);
-      return { label, href, note, noPrice: Boolean(item.noPrice) };
+      if (item.noPrice) {
+        assertNoFixedPrice(`${label}\n${note}\n${itemHighlight}`, at);
+      }
+      assertNoHype(`${label}\n${note}\n${itemHighlight}\n${highlight}\n${ctaLabel}\n${itemCta}`, at);
+      return {
+        label,
+        href,
+        note,
+        noPrice: Boolean(item.noPrice),
+        highlight: itemHighlight,
+        ctaLabel: itemCta,
+      };
     });
+    const title = requireText(c.title, `${where}.title`);
+    assertNoHype(`${title}\n${until}\n${highlight}\n${ctaLabel}`, where);
     return {
       id,
       startAt,
       endAt,
       badge: requireText(c.badge, `${where}.badge`),
       kicker: requireText(c.kicker, `${where}.kicker`),
-      title: requireText(c.title, `${where}.title`),
+      title,
       until,
+      highlight,
+      ctaLabel,
       items,
     };
   });
 }
 
-function renderAside(c) {
-  const items = c.items
-    .map(
-      (item) =>
-        '<li>' +
-        `<a href="${escHtml(item.href)}" rel="nofollow sponsored noopener noreferrer" target="_blank">${escHtml(item.label)}</a>` +
-        `<p class="campaign__note">${escHtml(item.note)}</p>` +
-        '</li>',
-    )
-    .join('');
+function renderCta(item, campaign) {
   return (
-    `<aside class="campaign" data-campaign="${escHtml(c.id)}" data-start="${escHtml(c.startAt)}" data-end="${escHtml(c.endAt)}" hidden aria-label="PR 期間限定">` +
-    `<p class="campaign__badge">${escHtml(c.badge)}</p>` +
-    `<p class="campaign__kicker">${escHtml(c.kicker)}</p>` +
-    `<p class="campaign__title">${escHtml(c.title)}</p>` +
-    `<p class="campaign__until">${escHtml(c.until)}</p>` +
-    `<ul>${items}</ul>` +
+    `<a class="campaign__cta" href="${escHtml(item.href)}" rel="nofollow sponsored noopener noreferrer" target="_blank">` +
+    `${escHtml(resolveCtaLabel(campaign, item))}</a>`
+  );
+}
+
+function renderAside(c) {
+  const short = shortUntil(c.endAt);
+  let body;
+  if (c.items.length === 1) {
+    const item = c.items[0];
+    const highlight = resolveHighlight(c, item);
+    const offer = item.label && item.label !== highlight
+      ? `<p class="campaign__offer">${escHtml(item.label)}</p>`
+      : '';
+    body =
+      `<p class="campaign__highlight">${escHtml(highlight)}</p>` +
+      `<p class="campaign__title">${escHtml(c.title)}</p>` +
+      offer +
+      renderCta(item, c) +
+      `<p class="campaign__note">${escHtml(item.note)}</p>`;
+  } else {
+    const head = c.highlight
+      ? `<p class="campaign__highlight">${escHtml(c.highlight)}</p>`
+      : '';
+    const items = c.items
+      .map(
+        (item) =>
+          '<li>' +
+          `<p class="campaign__highlight">${escHtml(resolveHighlight({ ...c, highlight: '' }, item))}</p>` +
+          `<p class="campaign__offer">${escHtml(item.label)}</p>` +
+          renderCta(item, c) +
+          `<p class="campaign__note">${escHtml(item.note)}</p>` +
+          '</li>',
+      )
+      .join('');
+    body = `${head}<p class="campaign__title">${escHtml(c.title)}</p><ul>${items}</ul>`;
+  }
+  return (
+    `<aside class="campaign" data-campaign="${escHtml(c.id)}" data-start="${escHtml(c.startAt)}" data-end="${escHtml(c.endAt)}" data-campaign-end="${escHtml(c.endAt)}" hidden aria-label="PR 期間限定">` +
+    `<p class="campaign__meta">` +
+    `<span class="campaign__badge">${escHtml(c.badge)}</span>` +
+    `<span class="campaign__kicker">${escHtml(c.kicker)}</span>` +
+    `<span class="campaign__until">${escHtml(short)}</span>` +
+    `</p>` +
+    body +
     '</aside>'
   );
+}
+
+/** 1キャンペーン＝1スロット。Worker が期限切れを削るとスロットごと消える。 */
+export function renderCampaignSlot(campaign) {
+  return `<!--campaign-->${CAMPAIGN_STYLE}${renderAside(campaign)}${CLIENT_SCRIPT}<!--/campaign-->`;
 }
 
 /** 終了済みを除いたキャンペーンの HTML。0件なら空文字（スタイルもスクリプトも出さない）。 */
 export function renderCampaignFragment(campaigns, nowMs) {
   const live = campaigns.filter((c) => includeAtBuild(c.endAt, nowMs));
   if (!live.length) return '';
-  const asides = live.map(renderAside).join('');
-  return `<!--campaign-->${CAMPAIGN_STYLE}${asides}${CLIENT_SCRIPT}<!--/campaign-->`;
+  return live.map(renderCampaignSlot).join('');
 }
 
 function insertBefore(html, marker, block, label) {
   const count = html.split(marker).length - 1;
   if (count !== 1) throw new Error(`campaign: ${label} の ${marker} が ${count} 個です`);
   return html.replace(marker, `${block}\n${marker}`);
+}
+
+function listItems(inner) {
+  return inner.match(/<li\b[\s\S]*?<\/li>/g) || [];
+}
+
+function rebuildSplitList(ulOpen, items, chunkSize, blocks) {
+  const parts = [];
+  let used = 0;
+  for (let i = 0; i < items.length; i += chunkSize) {
+    const chunk = items.slice(i, i + chunkSize);
+    parts.push(`${ulOpen}${chunk.join('')}</ul>`);
+    if (used < blocks.length && i + chunkSize < items.length) {
+      parts.push(blocks[used]);
+      used += 1;
+    }
+  }
+  return { html: parts.join('\n'), used };
+}
+
+function splitFirstList(html, ulOpen, chunkSize, blocks) {
+  if (!blocks.length) return { html, used: 0 };
+  const start = html.indexOf(ulOpen);
+  if (start < 0) return { html, used: 0 };
+  const innerStart = start + ulOpen.length;
+  const ulEnd = html.indexOf('</ul>', innerStart);
+  if (ulEnd < 0) return { html, used: 0 };
+  const items = listItems(html.slice(innerStart, ulEnd));
+  if (items.length <= chunkSize) return { html, used: 0 };
+  const rebuilt = rebuildSplitList(ulOpen, items, chunkSize, blocks);
+  return {
+    html: html.slice(0, start) + rebuilt.html + html.slice(ulEnd + 5),
+    used: rebuilt.used,
+  };
+}
+
+function h2Indexes(html, from, to) {
+  const out = [];
+  const re = /<h2\b[^>]*>/g;
+  let m;
+  while ((m = re.exec(html))) {
+    if (m.index >= from && m.index < to) out.push(m.index);
+  }
+  return out;
+}
+
+function insertAtPoints(html, points, blocks) {
+  const ordered = [...points].sort((a, b) => b - a);
+  let next = html;
+  let used = 0;
+  const take = [...blocks];
+  // 後ろから入れる。points は文書順、blocks も文書順で割り当てる。
+  const assigned = [];
+  for (let i = 0; i < ordered.length && take.length; i++) {
+    assigned.push({ index: points[i], block: take.shift() });
+    used += 1;
+  }
+  assigned.sort((a, b) => b.index - a.index);
+  for (const row of assigned) {
+    next = next.slice(0, row.index) + row.block + '\n' + next.slice(row.index);
+  }
+  return { html: next, rest: take, used };
+}
+
+/** トップ: 用途チップ直下 → 新着3件ごと → 一覧の下。余りは記事リストをさらに割る。 */
+export function placeHomeCampaigns(html, campaigns, nowMs) {
+  const live = campaigns.filter((c) => includeAtBuild(c.endAt, nowMs));
+  let next = html.includes('<!--campaign-slot-->') ? html.replace('<!--campaign-slot-->', '') : html;
+  if (!live.length) return next;
+  const slots = live.map(renderCampaignSlot);
+  const first = slots.shift();
+  if (html.includes('<!--campaign-slot-->')) {
+    next = html.replace('<!--campaign-slot-->', first);
+  } else {
+    next = insertBefore(next, '</main>', first, 'トップ');
+  }
+  if (!slots.length) return next;
+
+  const featured = splitFirstList(next, HOME_FEATURED_UL, 3, slots);
+  next = featured.html;
+  slots.splice(0, featured.used);
+
+  if (slots.length && next.includes('<details class="article-more">')) {
+    const moreAt = next.indexOf('<details class="article-more">');
+    next = next.slice(0, moreAt) + slots.shift() + '\n' + next.slice(moreAt);
+  } else if (slots.length && next.includes('<p class="home-policy">')) {
+    const policyAt = next.indexOf('<p class="home-policy">');
+    next = next.slice(0, policyAt) + slots.shift() + '\n' + next.slice(policyAt);
+  }
+
+  if (slots.length) {
+    const moreUl = '<ul class="article-list article-list--compact">';
+    const moreStart = next.indexOf('<details class="article-more">');
+    if (moreStart >= 0) {
+      const ulAt = next.indexOf(moreUl, moreStart);
+      if (ulAt >= 0) {
+        const innerStart = ulAt + moreUl.length;
+        const ulEnd = next.indexOf('</ul>', innerStart);
+        const items = listItems(next.slice(innerStart, ulEnd));
+        const rebuilt = rebuildSplitList(moreUl, items, 3, slots);
+        next = next.slice(0, ulAt) + rebuilt.html + next.slice(ulEnd + 5);
+        slots.splice(0, rebuilt.used);
+      }
+    }
+  }
+
+  while (slots.length) {
+    const block = slots.shift();
+    if (next.includes('<p class="home-policy">')) {
+      const policyAt = next.indexOf('<p class="home-policy">');
+      const before = next.slice(0, policyAt);
+      // 直前がキャンペーンなら、方針文の後ろへ回して連続を避ける。
+      if (/<!--\/campaign-->\s*$/.test(before)) {
+        next = next.replace('<p class="home-policy">', `<p class="home-policy">`);
+        const policyEnd = next.indexOf('</p>', next.indexOf('<p class="home-policy">')) + 4;
+        next = next.slice(0, policyEnd) + '\n' + block + next.slice(policyEnd);
+      } else {
+        next = next.slice(0, policyAt) + block + '\n' + next.slice(policyAt);
+      }
+    } else {
+      next = insertBefore(next, '</main>', block, 'トップ');
+    }
+  }
+  return next;
+}
+
+function relatedListBounds(html) {
+  const related = html.indexOf('<section class="related">');
+  if (related < 0) return null;
+  const ulOpen = '<ul class="related__list">';
+  const ulAt = html.indexOf(ulOpen, related);
+  if (ulAt < 0) return null;
+  const innerStart = ulAt + ulOpen.length;
+  const ulEnd = html.indexOf('</ul>', innerStart);
+  if (ulEnd < 0) return null;
+  return { related, ulOpen, ulAt, innerStart, ulEnd };
+}
+
+/** 記事: 本文の h2 のあいだ → 関連記事の下。1件だけなら関連記事の下。余りは関連リストを割る。 */
+export function placeArticleCampaigns(html, campaigns, nowMs, label = '記事') {
+  const live = campaigns.filter((c) => includeAtBuild(c.endAt, nowMs));
+  if (!live.length) return html;
+  const slots = live.map(renderCampaignSlot);
+  if (slots.length === 1) {
+    return insertBefore(html, '</article>', slots[0], label);
+  }
+  const articleStart = html.indexOf('<article');
+  const articleEnd = html.indexOf('</article>');
+  if (articleStart < 0 || articleEnd < 0) throw new Error(`campaign: ${label} に article がありません`);
+  const related = html.indexOf('<section class="related">');
+  const bodyEnd = related >= 0 && related < articleEnd ? related : articleEnd;
+  const firstBuy = html.indexOf('class="buy"');
+  // 最初の買いリンクより前には置かない（本文の導線を後ろへずらさない）。
+  const from = firstBuy >= 0 ? Math.max(articleStart, firstBuy) : articleStart;
+  const heads = h2Indexes(html, from, bodyEnd);
+  const points = [];
+  // 本文の h2 を飛ばし飛ばしに使い、関連記事の直後は末尾と隣り合うので使わない。
+  const startAt = firstBuy >= 0 ? 0 : 2;
+  for (let i = startAt; i < heads.length; i += 2) points.push(heads[i]);
+  points.push(articleEnd);
+  const unique = [...new Set(points)].sort((a, b) => a - b);
+  const placed = insertAtPoints(html, unique, slots);
+  let next = placed.html;
+  const rest = placed.rest;
+  if (rest.length) {
+    const bounds = relatedListBounds(next);
+    if (bounds) {
+      const items = listItems(next.slice(bounds.innerStart, bounds.ulEnd));
+      if (items.length > 1) {
+        const rebuilt = rebuildSplitList(bounds.ulOpen, items, 2, rest);
+        next = next.slice(0, bounds.ulAt) + rebuilt.html + next.slice(bounds.ulEnd + 5);
+        rest.splice(0, rebuilt.used);
+      }
+    }
+  }
+  while (rest.length) {
+    // 末尾に足すと連続するので、関連記事の直前（シェアの後）へ1件だけ置く。
+    const block = rest.shift();
+    const rel = next.indexOf('<section class="related">');
+    if (rel >= 0 && !/<!--\/campaign-->\s*$/.test(next.slice(0, rel))) {
+      next = next.slice(0, rel) + block + '\n' + next.slice(rel);
+    } else {
+      throw new Error(`campaign: ${label} に PR を散らす隙間が足りません`);
+    }
+  }
+  return next;
 }
 
 function assertPlaced(html, label, disclosure) {
@@ -218,9 +517,19 @@ function assertPlaced(html, label, disclosure) {
   if (!html.includes(disclosure)) {
     throw new Error(`campaign: ${label} からアソシエイトの開示文言が消えました`);
   }
-  const related = html.lastIndexOf('class="related"');
-  if (related >= 0 && camp < related) {
-    throw new Error(`campaign: ${label} が関連記事より前に出ています`);
+  const asides = [...html.matchAll(/<aside class="campaign"/g)].map((m) => m.index);
+  for (let i = 1; i < asides.length; i++) {
+    const between = html.slice(asides[i - 1], asides[i]);
+    const visible = between
+      .replace(/<aside class="campaign"[\s\S]*?<\/aside>/, '')
+      .replace(/<!--campaign-->[\s\S]*?<!--\/campaign-->/g, '')
+      .replace(/<style[\s\S]*?<\/style>/g, '')
+      .replace(/<script[\s\S]*?<\/script>/g, '')
+      .replace(/<[^>]+>/g, '')
+      .replace(/\s+/g, '');
+    if (!visible) {
+      throw new Error(`campaign: ${label} で PR カードが連続しています`);
+    }
   }
 }
 
@@ -259,15 +568,11 @@ export function embedCampaigns(distDir, options = {}) {
     let next = null;
     let label = null;
     if (file === home) {
-      if (html.includes('<!--campaign-slot-->')) {
-        next = html.replace('<!--campaign-slot-->', fragment);
-      } else {
-        next = insertBefore(html, '</main>', fragment, 'トップ');
-      }
+      next = placeHomeCampaigns(html, campaigns, nowMs);
       label = 'トップ';
     } else if (html.includes('property="og:type" content="article"')) {
       const rel = path.relative(distDir, file);
-      next = insertBefore(html, '</article>', fragment, rel);
+      next = placeArticleCampaigns(html, campaigns, nowMs, rel);
       label = rel;
     }
     if (!next) continue;

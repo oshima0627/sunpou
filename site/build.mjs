@@ -402,6 +402,6 @@ await import('./img-cards.mjs');
 await import('./ui-plan-a.mjs');
 
 // 期間限定キャンペーン（content/campaigns.json）。終了済みは出さない。
-// トップはカテゴリ格子・用途チップの直下。記事は本文カラムの末尾。左右レールには置かない。
+// トップと記事は本文のあいだに1件ずつ散らす。左右レールには置かない。
 const { embedCampaigns } = await import('./campaigns.mjs');
 embedCampaigns(path.join(ROOT, 'dist'));
