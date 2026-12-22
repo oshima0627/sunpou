@@ -48,6 +48,7 @@ function asideInWindow(aside, nowMs) {
 /**
  * `<!--campaign-->` ブロックのうち、now が期間外の aside を削る。
  * 1件も残らなければブロックごと消す。全部残すときは文字列を変えない。
+ * カードをページ内に散らしたあとも、ブロック単位で同じ処理をする。
  */
 export function applyCampaignWindow(html, nowMs) {
   if (typeof html !== 'string' || !html.includes('<!--campaign-->')) return html;

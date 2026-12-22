@@ -79,6 +79,21 @@ test('期間外の枠はブロックごと消え、期間内はそのまま', ()
   assert.equal(before.includes('data-campaign'), false);
 });
 
+test('散らした枠でも期限切れだけ消え、残った枠は残る', () => {
+  const live = block('2020-01-01T00:00:00+09:00', '2099-12-31T23:59:59+09:00', 'live');
+  const old = block('2020-01-01T00:00:00+09:00', '2020-01-02T00:00:00+09:00', 'old');
+  const html = `<main>${old}<p>本文のあいだ</p>${live}</main>`;
+  const next = applyCampaignWindow(html, END_MS);
+  assert.equal(next.includes('data-campaign="old"'), false);
+  assert.equal(next.includes('data-campaign="live"'), true);
+  assert.equal(next.includes('<p>本文のあいだ</p>'), true);
+  assert.equal(next.includes('tag=sunpou-22'), true);
+  const gone = applyCampaignWindow(html, Date.parse('2100-01-01T00:00:00+09:00'));
+  assert.equal(gone.includes('<!--campaign-->'), false);
+  assert.equal(gone.includes('data-campaign'), false);
+  assert.equal(gone.includes('<p>本文のあいだ</p>'), true);
+});
+
 test('片方だけ期間内ならその aside だけ残す', () => {
   const html =
     '<!--campaign-->' +

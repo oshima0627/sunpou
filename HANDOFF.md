@@ -1,6 +1,6 @@
 # HANDOFF
 
-最終更新: **2026-12-22**（案AのUI改修をブランチ `cursor/plan-a-ui-redesign-4ddb` に載せた。**main へは未マージ。** 記事57本。最新は記事56 `/washer/faucet-height-fit/`。§2の測定は 2026-09-07 のまま）（このファイルだけ読めば再開できる状態を保つ。**継ぎ足さず書き直す。履歴は git log。**）
+最終更新: **2026-12-22**（PRカードのハイライトと分散配置をブランチ `cursor/pr-campaign-cards-b799` に載せた。**main へは未マージ。** 記事57本。最新は記事56 `/washer/faucet-height-fit/`。§2の測定は 2026-09-07 のまま）（このファイルだけ読めば再開できる状態を保つ。**継ぎ足さず書き直す。履歴は git log。**）
 
 ---
 
@@ -20,18 +20,19 @@ Amazon の商品比較サイト「**寸法帳**」の運営。
 
 ### いまの作業
 
-案A（モダン図鑑・即検索型）のUI改修。ブランチは `cursor/plan-a-ui-redesign-4ddb`。**main へのマージはしていない。**
+PRキャンペーンカードの改修。ブランチは `cursor/pr-campaign-cards-b799`。**main へのマージはしていない。**
 
-- トップは大きな検索、カテゴリ格子（主要8＋残り10）、用途チップ、キャンペーン帯、新着8件＋展開
-- 記事はタイトル直下に結論カード。スマホでは寸法比較表を製品カードへ切り替え
-- 記事 Markdown・URL・front matter・SEO は触っていない
+- カードは `highlight` の大きな要点、`PR` / `期間限定` / `12/23まで`、オレンジの CTA、公式条件の注記
+- `highlight` と `ctaLabel` は任意。無いときは `label` / `title` と「キャンペーンを見る →」
+- トップは用途チップ直下、新着3件目の後、6件目の後、新着一覧の下に1件ずつ
+- 記事は最初の買いリンクより後の h2 のあいだと記事末尾。1件だけのときは関連記事の下
+- 各カードは独立した `<!--campaign-->` 枠。Worker が期限切れを削ると枠ごと消える
+- 案Aの見た目は `site/ui-plan-a.mjs` がビルド後に載せる。記事本文は書き換えない
 - もしもは media 689246 のまま。687816 は使っていない
-- 左レール（160×600）は外した。記事の右サイドバー（目次と広告）は残した
-- トップの左右レールとヒーロー直下の横長バナーは外した
 
 ### 期間限定キャンペーン
 
-データは `site/content/campaigns.json`。`endAt` を過ぎた枠だけ消える。トップはカテゴリ格子・用途チップの直下。
+データは `site/content/campaigns.json`。`endAt` を過ぎた枠だけ消える。
 
 | id | 終了 | リンク |
 |---|---|---|
@@ -43,13 +44,15 @@ Amazon の商品比較サイト「**寸法帳**」の運営。
 
 Kindle の開始日、Music Unlimited の年と時刻は **未検証**。
 
+Audible のハイライト「3か月 月額99円＋500円分」は 2026-12-22 に公式細則で確認。Music の「最初の3か月 0円」、インプレスの「対象 499円均一」、ダッシュエックスの「最大70%OFF」も同日に公式ページで確認。
+
 ## 2. 測定は 2026-09-07 が最新
 
 `docs/measurement-2026-09-07.md`。**次は `/measure`。** アソシエイト審査の期限は **2027-02-21**。
 
 ## 3. 次にやること
 
-1. 案AのPRを確認する。問題なければ本人が main へ入れる
+1. PRカード改修のPRを確認する。問題なければ本人が main へ入れる
 2. **測定**（`/measure`）
 3. 記事56の次候補は従来どおり（手掛けの出幅／ES-GE5K の設置幅640mm など）
 
@@ -58,7 +61,7 @@ Kindle の開始日、Music Unlimited の年と時刻は **未検証**。
 | # | 内容 |
 |---|---|
 | 1 | Amazonbot を許可のまま維持するか |
-| 2 | 案AのPRを main に入れるか |
+| 2 | PRカード改修のPRを main に入れるか |
 | 3 | 審査期限（2027-02-21）に販売3件が届かないときの扱い |
 
 ## 5. 踏みやすい罠
@@ -72,6 +75,7 @@ Kindle の開始日、Music Unlimited の年と時刻は **未検証**。
 - `site/public/` を直しても、配信は `node site/build.mjs` の `dist/`
 - 案Aの見た目は `site/ui-plan-a.mjs` がビルド後に載せる。記事本文は書き換えない
 - ASIN は商品ページを開いて型番と寸法が一致したものだけ `site/content/amazon-products.json` に載せる。トラッキングIDは `sunpou-22`
+- 記事の PR カードは最初の `class="buy"` より前に置かない。置くと `check-link-position.py` の 20% を超える記事が出る
 
 ```bash
 cd site && npm run build && npm test
@@ -82,6 +86,8 @@ python3 tools/check-link-position.py
 
 | ファイル | 中身 |
 |---|---|
+| `site/campaigns.mjs` | PRカードの描画と、トップ・記事への分散差し込み |
+| `site/content/campaigns.json` | 期間限定キャンペーン。`highlight` / `ctaLabel` は任意 |
 | `site/ui-plan-a.mjs` | 案Aのトップ・結論カード・製品カード・検索索引 |
 | `site/public/plan-a.css` | 案Aの見た目 |
 | `site/public/search.js` | サイト内検索 |
