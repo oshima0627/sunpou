@@ -48,7 +48,8 @@ test('本番データはKindle4件にAudibleとMusicとインプレスとダッ�
   assert.equal(fragment.includes('class="campaign__badge">PR'), true);
   assert.equal(fragment.includes('class="campaign__cta"'), true);
   assert.equal(fragment.includes('キャンペーンを見る →'), true);
-  assert.equal(fragment.includes('3か月 月額99円＋500円分'), true);
+  assert.equal(fragment.includes('3か月 月額99円（500円分ギフト付き）'), true);
+  assert.equal(fragment.includes('3か月 月額99円＋500円分'), false);
   assert.equal(fragment.includes('最初の3か月 0円'), true);
   assert.equal(fragment.includes('対象 499円均一'), true);
   assert.equal(fragment.includes('最大70%OFF'), true);
@@ -63,7 +64,8 @@ test('本番データはKindle4件にAudibleとMusicとインプレスとダッ�
   assert.equal(fragment.includes('価格は変動するため'), true);
   assert.equal(fragment.includes('誰でも'), false);
   const audible = campaigns.find((x) => x.id === 'audible-premium-2026');
-  assert.equal(audible.highlight, '3か月 月額99円＋500円分');
+  assert.equal(audible.highlight, '3か月 月額99円（500円分ギフト付き）');
+  assert.equal(audible.highlight.includes('＋'), false);
   const music = campaigns.find((x) => x.id === 'music-unlimited-2026');
   const impress = campaigns.find((x) => x.id === 'impress-yearend-sale-2-2026');
   const dashx = campaigns.find((x) => x.id === 'shueisha-dashx-12th-2026');
@@ -265,12 +267,15 @@ test('highlight が無いときは label と title に落ち、誰でもは落�
   const audible = campaigns.find((x) => x.id === 'audible-premium-2026');
   assert.equal(resolveHighlight({ ...audible, highlight: '' }, audible.items[0]), audible.items[0].label);
   assert.equal(resolveHighlight({ ...audible, highlight: '', items: [], title: audible.title }, null), audible.title);
+  assert.equal(audible.items[0].label.includes('（500円分のギフトカード付き）'), true);
+  assert.equal(audible.items[0].label.includes('＋500円分'), false);
   const bare = structuredClone(raw);
   delete bare.campaigns[1].highlight;
   delete bare.campaigns[1].ctaLabel;
   const loaded = loadCampaigns(bare, site.associateTag);
   const fragment = renderCampaignFragment(loaded, Date.parse('2026-12-22T12:00:00+09:00'));
   assert.equal(fragment.includes('Audibleプレミアムプラン 最初の3か月月額99円（500円分のギフトカード付き）'), true);
+  assert.equal(fragment.includes('＋500円分'), false);
   assert.equal(fragment.includes('キャンペーンを見る →'), true);
   const hype = structuredClone(raw);
   hype.campaigns[1].highlight = '誰でも99円';

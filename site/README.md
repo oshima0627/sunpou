@@ -372,7 +372,7 @@ CommonMark の flanking ルールは約物（`「」。、`）を punctuation �
 - 記事: 最初の買いリンクより後の h2 のあいだ、記事末尾。1件だけのときは関連記事の下。隙間が足りなければ関連記事リストを割る
 - 各カードは独立した `<!--campaign-->` 枠。Worker が期限切れを削ると、その枠ごと消える
 
-お得の要点は `highlight`（カードの大きな数字）。ボタン文言は `ctaLabel`。どちらも省略でき、無いときは `label` や `title` と「キャンペーンを見る →」に落ちる。
+お得の要点は `highlight`（カードの大きな数字）。ボタン文言は `ctaLabel`。どちらも省略でき、無いときは `label` や `title` と「キャンペーンを見る →」に落ちる。支払い額と特典額を `＋` で並べると、支払うのか受け取るのかが分かりにくい。特典は `（500円分ギフト付き）` のように、受け取る側だと分かる書き方にする。フォールバックは `label` をそのまま使い、`＋` で合算した文字列は作らない。
 
 終了後に残さないための段は4つある。
 
@@ -388,7 +388,7 @@ CommonMark の flanking ルールは約物（`「」。、`）を punctuation �
 リンクは `https://www.amazon.co.jp/` で、`tag` は `site.json` の `associateTag`（`sunpou-22`）が1つ。`rel="nofollow sponsored noopener noreferrer"`。価格を書かない項目は `noPrice: true`（円・¥・割引率があるとビルドが落ちる）。
 
 差し替えは `content/campaigns.json` だけを編集してビルドする。全部やめるときは `"campaigns": []`。
-`highlight` と `ctaLabel` は任意。`noPrice: true` の項目では highlight にも円・割引率を書かない。
+`highlight` と `ctaLabel` は任意。`noPrice: true` の項目では highlight にも円・割引率を書かない。特典付きの料金は `＋500円分` ではなく `（500円分ギフト付き）` と書く。
 
 ## 設定でわざとそうしている箇所
 
