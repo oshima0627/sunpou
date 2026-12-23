@@ -159,7 +159,7 @@ function assertNoHype(text, label) {
   }
 }
 
-/** highlight が無いときは item.label、それも無ければ title。 */
+/** highlight が無いときは item.label、それも無ければ title。支払い額と特典額を「＋」で合算して作らない。 */
 export function resolveHighlight(campaign, item) {
   if (item && item.highlight) return item.highlight;
   if (campaign && campaign.highlight && (!item || campaign.items.length === 1)) return campaign.highlight;
