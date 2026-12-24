@@ -1,4 +1,17 @@
 {
+ "camp-mat-cargo-fit": {
+  "kicker": "車中泊マット",
+  "lines": [
+   "最大2045mmで",
+   "7機種"
+  ],
+  "band": [
+   640,
+   390,
+   1170,
+   600
+  ]
+ },
  "washer-faucet-height-fit": {
   "kicker": "洗濯機の水栓",
   "lines": [
