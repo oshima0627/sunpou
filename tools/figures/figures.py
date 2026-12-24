@@ -1953,6 +1953,15 @@ FAUCET_BARS = [
 ]
 
 
+CARGO_MAT_BARS = [
+    # 製品, シエンタ2列の最大2045mmから出る長さ
+    ("DOD S 2080", 35),
+    ("DOD M 2080", 35),
+    ("DOD L 2080", 35),
+    ("最短でも最小1785", 15),
+]
+
+
 def washer_faucet_height_fit_eyecatch(f):
     """水栓1200mmで壁ピタ不要は5機種。NA-LX129FLは190mm足りない。"""
     f.header("1200mmで不要は5機種",
@@ -1967,6 +1976,22 @@ def washer_faucet_height_fit_eyecatch(f):
         f.text(x0 + n * sc + 12, y + 18, 180, 28, f"{n}mm足りない", 18, NAVY, bold=True)
 
     f.footer("棒は公式の不要高さから、水栓1200mmを引いた不足です。")
+
+
+def camp_mat_cargo_fit_eyecatch(f):
+    """シエンタ2列の最大2045mmに収まるのは7機種。DODの2080mmは35mm出る。"""
+    f.header("最大2045mmで7機種",
+             "2080mmは35mm出る。最小1785mmは0機種",
+             key="7", key_label="最大で収まる", key_unit="機種")
+
+    x0, sc, top, rh = 460, 8.0, 186, 78
+    ys = f.rows(len(CARGO_MAT_BARS), top=top, rh=rh, highlight=0)
+    for (name, n), y in zip(CARGO_MAT_BARS, ys):
+        f.bar(x0, y + 24, n * sc, 22, WARNB, WARN, NAVY, 2, radius=0.3)
+        f.text(58, y + 18, 380, 28, name, 18, INK, bold=True)
+        f.text(x0 + n * sc + 12, y + 18, 180, 28, f"{n}mm出る", 18, NAVY, bold=True)
+
+    f.footer("棒は公表の長さから、荷室長を引いた不足です。")
 
 
 def single_burner_gotoku_pot_fit_eyecatch(f):
@@ -2003,6 +2028,7 @@ def sleeping_bag_height_limit_fit_eyecatch(f):
 
 
 ORDER = [
+    "camp-mat-cargo-fit-eyecatch",
     "washer-faucet-height-fit-eyecatch",
     "single-burner-gotoku-pot-fit-eyecatch",
     "washer-vertical-door-width-fit-eyecatch",
@@ -2075,6 +2101,7 @@ ORDER = [
 ]
 
 FIGURES = {
+    "camp-mat-cargo-fit-eyecatch": camp_mat_cargo_fit_eyecatch,
     "washer-faucet-height-fit-eyecatch": washer_faucet_height_fit_eyecatch,
     "single-burner-gotoku-pot-fit-eyecatch": single_burner_gotoku_pot_fit_eyecatch,
     "washer-vertical-door-width-fit-eyecatch": washer_vertical_door_width_fit_eyecatch,
