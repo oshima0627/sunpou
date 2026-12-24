@@ -52,6 +52,34 @@ test('ダッシュエックス文庫枠は開始ちょうどから終了ちょ�
   assert.equal(includeAtBuild(end, after), false);
 });
 
+test('カドカワ祭第1弾は開始ちょうどから終了ちょうどまで', () => {
+  const start = '2026-12-25T00:00:00+09:00';
+  const end = '2027-01-07T23:59:59+09:00';
+  const endMs = Date.parse(end);
+  const after = Date.parse('2027-01-08T00:00:00+09:00');
+  assert.equal(inWindow(start, end, Date.parse(start) - 1), false);
+  assert.equal(inWindow(start, end, Date.parse(start)), true);
+  assert.equal(inWindow(start, end, endMs), true);
+  assert.equal(inWindow(start, end, endMs + 1), false);
+  assert.equal(inWindow(start, end, after), false);
+  assert.equal(includeAtBuild(end, endMs), true);
+  assert.equal(includeAtBuild(end, after), false);
+});
+
+test('Audibleスタンダード枠は終了ちょうどまで、プレミアム枠は2026-12-24以降出さない', () => {
+  const standardStart = '2026-12-25T00:00:00+09:00';
+  const standardEnd = '2027-01-04T23:59:59+09:00';
+  const premiumStart = '2026-11-17T10:00:00+09:00';
+  const premiumEnd = '2026-12-23T23:59:59+09:00';
+  const afterPremium = Date.parse('2026-12-24T00:00:00+09:00');
+  assert.equal(inWindow(standardStart, standardEnd, Date.parse(standardStart)), true);
+  assert.equal(inWindow(standardStart, standardEnd, Date.parse(standardEnd)), true);
+  assert.equal(inWindow(standardStart, standardEnd, Date.parse(standardEnd) + 1), false);
+  assert.equal(inWindow(premiumStart, premiumEnd, Date.parse(premiumEnd)), true);
+  assert.equal(inWindow(premiumStart, premiumEnd, afterPremium), false);
+  assert.equal(includeAtBuild(premiumEnd, afterPremium), false);
+});
+
 test('タイムゾーンなしや Z は読まない', () => {
   assert.ok(Number.isNaN(parseCampaignInstant('2026-12-07T23:59:59Z')));
   assert.ok(Number.isNaN(parseCampaignInstant('2026-12-07T23:59:59')));

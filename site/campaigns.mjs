@@ -98,6 +98,11 @@ export function deadlineNeedle(endIso) {
   return `${parts.year}年${month}月${day}日（${weekday}）${parts.hour}:${parts.minute}`;
 }
 
+/** until / note が endAt と食い違っていないか。全文の日時か、公式が年・時刻を出していないときの短縮「M/Dまで」。 */
+export function mentionsDeadline(text, endIso) {
+  return text.includes(deadlineNeedle(endIso)) || text.includes(shortUntil(endIso));
+}
+
 /** カード見出し用の短い終了日。例: 12/23まで */
 export function shortUntil(endIso) {
   const ms = parseCampaignInstant(endIso);
@@ -198,9 +203,10 @@ export function loadCampaigns(raw, associateTag) {
     }
     if (endMs <= startMs) throw new Error(`${where} は endAt が startAt より後である必要があります`);
     const needle = deadlineNeedle(endAt);
+    const short = shortUntil(endAt);
     const until = requireText(c.until, `${where}.until`);
-    if (!until.includes(needle)) {
-      throw new Error(`${where}.until に「${needle}」が含まれていません（endAt と表記がずれています）`);
+    if (!mentionsDeadline(until, endAt)) {
+      throw new Error(`${where}.until に「${needle}」または「${short}」が含まれていません（endAt と表記がずれています）`);
     }
     if (!Array.isArray(c.items) || !c.items.length) throw new Error(`${where}.items が空です`);
     const highlight = optionalText(c.highlight, `${where}.highlight`);
@@ -213,8 +219,8 @@ export function loadCampaigns(raw, associateTag) {
       const itemHighlight = optionalText(item.highlight, `${at}.highlight`);
       const itemCta = optionalText(item.ctaLabel, `${at}.ctaLabel`);
       assertAmazonHref(href, associateTag, at);
-      if (!note.includes(needle)) {
-        throw new Error(`${at}.note に終了日時「${needle}」がありません`);
+      if (!mentionsDeadline(note, endAt)) {
+        throw new Error(`${at}.note に終了日時「${needle}」または「${short}」がありません`);
       }
       if (item.noPrice) {
         assertNoFixedPrice(`${label}\n${note}\n${itemHighlight}`, at);
@@ -377,7 +383,7 @@ function insertAtPoints(html, points, blocks) {
   return { html: next, rest: take, used };
 }
 
-/** トップ: 用途チップ直下 → 新着3件ごと → 一覧の下。余りは記事リストをさらに割る。 */
+/** トップ: 用途チップ直下 → 新着3件ごと → 一覧の下。余りは閉じた「すべての記事」の外へ置く。 */
 export function placeHomeCampaigns(html, campaigns, nowMs) {
   const live = campaigns.filter((c) => includeAtBuild(c.endAt, nowMs));
   let next = html.includes('<!--campaign-slot-->') ? html.replace('<!--campaign-slot-->', '') : html;
@@ -404,17 +410,12 @@ export function placeHomeCampaigns(html, campaigns, nowMs) {
   }
 
   if (slots.length) {
-    const moreUl = '<ul class="article-list article-list--compact">';
     const moreStart = next.indexOf('<details class="article-more">');
     if (moreStart >= 0) {
-      const ulAt = next.indexOf(moreUl, moreStart);
-      if (ulAt >= 0) {
-        const innerStart = ulAt + moreUl.length;
-        const ulEnd = next.indexOf('</ul>', innerStart);
-        const items = listItems(next.slice(innerStart, ulEnd));
-        const rebuilt = rebuildSplitList(moreUl, items, 3, slots);
-        next = next.slice(0, ulAt) + rebuilt.html + next.slice(ulEnd + 5);
-        slots.splice(0, rebuilt.used);
+      const moreEnd = next.indexOf('</details>', moreStart);
+      if (moreEnd >= 0) {
+        const insertAt = moreEnd + '</details>'.length;
+        next = next.slice(0, insertAt) + '\n' + slots.shift() + next.slice(insertAt);
       }
     }
   }
