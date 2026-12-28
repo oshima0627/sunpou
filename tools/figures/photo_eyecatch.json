@@ -1,4 +1,17 @@
 {
+ "washer-drum-detergent-shelf-fit": {
+  "kicker": "ドラムの洗剤ふた",
+  "lines": [
+   "棚下1250mmは",
+   "5機種"
+  ],
+  "band": [
+   640,
+   390,
+   1170,
+   600
+  ]
+ },
  "camp-mat-cargo-fit": {
   "kicker": "車中泊マット",
   "lines": [
