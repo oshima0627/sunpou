@@ -1953,6 +1953,15 @@ FAUCET_BARS = [
 ]
 
 
+DETERGENT_BARS = [
+    # 製品, 棚下1250mmに対する不足
+    ("BD-CX100P", 16),
+    ("ES-X12C", 25),
+    ("BD-SVX120P", 26),
+    ("NA-LX129FL", 88),
+]
+
+
 CARGO_MAT_BARS = [
     # 製品, シエンタ2列の最大2045mmから出る長さ
     ("DOD S 2080", 35),
@@ -1960,6 +1969,22 @@ CARGO_MAT_BARS = [
     ("DOD L 2080", 35),
     ("最短でも最小1785", 15),
 ]
+
+
+def washer_drum_detergent_shelf_fit_eyecatch(f):
+    """棚下1250mmで洗剤ふたの高さが足りるのは5機種。NA-LX129FLは88mm足りない。"""
+    f.header("1250mmで足りるのは5機種",
+             "LX129は88mm足りない。1200mmは2機種",
+             key="5", key_label="1250mmで足りる", key_unit="機種")
+
+    x0, sc, top, rh = 460, 2.2, 186, 78
+    ys = f.rows(len(DETERGENT_BARS), top=top, rh=rh, highlight=3)
+    for (name, n), y in zip(DETERGENT_BARS, ys):
+        f.bar(x0, y + 24, n * sc, 22, WARNB, WARN, NAVY, 2, radius=0.3)
+        f.text(58, y + 18, 380, 28, name, 18, INK, bold=True)
+        f.text(x0 + n * sc + 12, y + 18, 180, 28, f"{n}mm足りない", 18, NAVY, bold=True)
+
+    f.footer("棒は公式の必要高さから、棚下1250mmを引いた不足です。")
 
 
 def washer_faucet_height_fit_eyecatch(f):
@@ -2028,6 +2053,7 @@ def sleeping_bag_height_limit_fit_eyecatch(f):
 
 
 ORDER = [
+    "washer-drum-detergent-shelf-fit-eyecatch",
     "camp-mat-cargo-fit-eyecatch",
     "washer-faucet-height-fit-eyecatch",
     "single-burner-gotoku-pot-fit-eyecatch",
@@ -2101,6 +2127,7 @@ ORDER = [
 ]
 
 FIGURES = {
+    "washer-drum-detergent-shelf-fit-eyecatch": washer_drum_detergent_shelf_fit_eyecatch,
     "camp-mat-cargo-fit-eyecatch": camp_mat_cargo_fit_eyecatch,
     "washer-faucet-height-fit-eyecatch": washer_faucet_height_fit_eyecatch,
     "single-burner-gotoku-pot-fit-eyecatch": single_burner_gotoku_pot_fit_eyecatch,

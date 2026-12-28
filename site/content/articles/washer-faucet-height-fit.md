@@ -51,6 +51,7 @@ lead: 壁ピタ不要は1200mm以上。ホースを含む高さ1115mmより85mm�
 
 - **フタ全開や投入口の高さを知りたい人** — [フタ全開時の高さ](/washer/vertical-lid-open-height/)と[投入口の高さ](/washer/vertical-opening-height/)です。本記事は蛇口の高さです
 - **かさ上げしたあとの棚下を知りたい人** — [かさ上げ後の全高](/washer/pedestal-raise-shelf-fit/)です。水栓の条件は、日立 TR-BD2 の1280mmだけが書いてあります
+- **ドラムの洗剤ふたを開けた高さを知りたい人** — [洗剤ふたと棚下](/washer/drum-detergent-shelf-fit/)です。本記事は蛇口の高さです
 - **防水パンの内寸に置けるかを知りたい人** — [ドラム式](/washer/drum-waterproof-pan-fit/)と[縦型](/washer/vertical-waterproof-pan-fit/)です。どちらも水栓の高さは判定に入れていません
 - **自分の水栓をまだ測っていない人** — 表の不足は、下に書いた想定の高さに対する計算です。測った高さが違う場合は、同じ公式の高さを自分の水栓に当て直してください
 
