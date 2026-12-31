@@ -81,6 +81,36 @@ test('インプレス第3弾は開始ちょうどから終了ちょうどまで'
   assert.equal(includeAtBuild(end, after), false);
 });
 
+test('講談社111円セールは開始ちょうどから終了ちょうどまで', () => {
+  const start = '2027-01-01T00:00:00+09:00';
+  const end = '2027-01-14T23:59:59+09:00';
+  const endMs = Date.parse(end);
+  const after = Date.parse('2027-01-15T00:00:00+09:00');
+  assert.equal(inWindow(start, end, Date.parse(start) - 1), false);
+  assert.equal(inWindow(start, end, Date.parse(start)), true);
+  assert.equal(inWindow(start, end, endMs), true);
+  assert.equal(inWindow(start, end, endMs + 1), false);
+  assert.equal(inWindow(start, end, after), false);
+  assert.equal(after - endMs, 1000);
+  assert.equal(includeAtBuild(end, endMs), true);
+  assert.equal(includeAtBuild(end, after), false);
+});
+
+test('Amazonマンガ毎週末セール1月は開始ちょうどから終了ちょうどまで', () => {
+  const start = '2027-01-01T00:00:00+09:00';
+  const end = '2027-01-03T23:59:59+09:00';
+  const endMs = Date.parse(end);
+  const after = Date.parse('2027-01-04T00:00:00+09:00');
+  assert.equal(inWindow(start, end, Date.parse(start) - 1), false);
+  assert.equal(inWindow(start, end, Date.parse(start)), true);
+  assert.equal(inWindow(start, end, endMs), true);
+  assert.equal(inWindow(start, end, endMs + 1), false);
+  assert.equal(inWindow(start, end, after), false);
+  assert.equal(after - endMs, 1000);
+  assert.equal(includeAtBuild(end, endMs), true);
+  assert.equal(includeAtBuild(end, after), false);
+});
+
 test('Audibleスタンダード枠は終了ちょうどまで、プレミアム枠は2026-12-24以降出さない', () => {
   const standardStart = '2026-12-25T00:00:00+09:00';
   const standardEnd = '2027-01-04T23:59:59+09:00';

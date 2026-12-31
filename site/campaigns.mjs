@@ -355,6 +355,33 @@ function splitFirstList(html, ulOpen, chunkSize, blocks) {
   };
 }
 
+function firstListLength(html, ulOpen) {
+  const start = html.indexOf(ulOpen);
+  if (start < 0) return 0;
+  const innerStart = start + ulOpen.length;
+  const ulEnd = html.indexOf('</ul>', innerStart);
+  if (ulEnd < 0) return 0;
+  return listItems(html.slice(innerStart, ulEnd)).length;
+}
+
+function splitCapacity(itemCount, chunkSize) {
+  if (itemCount <= chunkSize || chunkSize < 1) return 0;
+  let cap = 0;
+  for (let i = 0; i < itemCount; i += chunkSize) {
+    if (i + chunkSize < itemCount) cap += 1;
+  }
+  return cap;
+}
+
+/** 余り件数に足りる範囲で、できるだけ大きい分割幅を選ぶ。 */
+function chooseChunkSize(itemCount, needed, preferred) {
+  if (needed <= 0 || itemCount <= 1) return preferred;
+  for (let chunk = preferred; chunk >= 1; chunk--) {
+    if (splitCapacity(itemCount, chunk) >= needed) return chunk;
+  }
+  return 1;
+}
+
 function h2Indexes(html, from, to) {
   const out = [];
   const re = /<h2\b[^>]*>/g;
@@ -383,7 +410,18 @@ function insertAtPoints(html, points, blocks) {
   return { html: next, rest: take, used };
 }
 
-/** トップ: 用途チップ直下 → 新着3件ごと → 一覧の下。余りは閉じた「すべての記事」の外へ置く。 */
+function placeHomeAfterPolicy(html, block) {
+  const policyAt = html.indexOf('<p class="home-policy">');
+  if (policyAt < 0) return null;
+  const policyEnd = html.indexOf('</p>', policyAt);
+  if (policyEnd < 0) return null;
+  const insertAt = policyEnd + 4;
+  // 方針文の直後にすでにカードがあるときは、その後ろへ足すと連続するので置かない。
+  if (/^\s*<!--campaign-->/.test(html.slice(insertAt))) return null;
+  return html.slice(0, insertAt) + '\n' + block + html.slice(insertAt);
+}
+
+/** トップ: 用途チップ直下 → 新着のあいだ → 一覧の下。余りは閉じた「すべての記事」の外へ置く。 */
 export function placeHomeCampaigns(html, campaigns, nowMs) {
   const live = campaigns.filter((c) => includeAtBuild(c.endAt, nowMs));
   let next = html.includes('<!--campaign-slot-->') ? html.replace('<!--campaign-slot-->', '') : html;
@@ -397,7 +435,13 @@ export function placeHomeCampaigns(html, campaigns, nowMs) {
   }
   if (!slots.length) return next;
 
-  const featured = splitFirstList(next, HOME_FEATURED_UL, 3, slots);
+  const featuredCount = firstListLength(next, HOME_FEATURED_UL);
+  const hasMore = next.includes('<details class="article-more">');
+  const hasPolicy = next.includes('<p class="home-policy">');
+  const reservedTail = (hasMore ? 2 : 0) + (hasPolicy ? 1 : 0);
+  const featuredNeed = Math.max(0, slots.length - reservedTail);
+  const featuredChunk = chooseChunkSize(featuredCount, featuredNeed, 3);
+  const featured = splitFirstList(next, HOME_FEATURED_UL, featuredChunk, slots);
   next = featured.html;
   slots.splice(0, featured.used);
 
@@ -420,22 +464,22 @@ export function placeHomeCampaigns(html, campaigns, nowMs) {
     }
   }
 
-  while (slots.length) {
-    const block = slots.shift();
-    if (next.includes('<p class="home-policy">')) {
+  if (slots.length && next.includes('<p class="home-policy">')) {
+    const placed = placeHomeAfterPolicy(next, slots[0]);
+    if (placed) {
+      next = placed;
+      slots.shift();
+    } else {
       const policyAt = next.indexOf('<p class="home-policy">');
       const before = next.slice(0, policyAt);
-      // 直前がキャンペーンなら、方針文の後ろへ回して連続を避ける。
-      if (/<!--\/campaign-->\s*$/.test(before)) {
-        next = next.replace('<p class="home-policy">', `<p class="home-policy">`);
-        const policyEnd = next.indexOf('</p>', next.indexOf('<p class="home-policy">')) + 4;
-        next = next.slice(0, policyEnd) + '\n' + block + next.slice(policyEnd);
-      } else {
-        next = next.slice(0, policyAt) + block + '\n' + next.slice(policyAt);
+      if (!/<!--\/campaign-->\s*$/.test(before)) {
+        next = next.slice(0, policyAt) + slots.shift() + '\n' + next.slice(policyAt);
       }
-    } else {
-      next = insertBefore(next, '</main>', block, 'トップ');
     }
+  }
+
+  if (slots.length) {
+    throw new Error('campaign: トップに PR を散らす隙間が足りません');
   }
   return next;
 }
@@ -469,12 +513,22 @@ export function placeArticleCampaigns(html, campaigns, nowMs, label = '記事') 
   // 最初の買いリンクより前には置かない（本文の導線を後ろへずらさない）。
   const from = firstBuy >= 0 ? Math.max(articleStart, firstBuy) : articleStart;
   const heads = h2Indexes(html, from, bodyEnd);
-  const points = [];
-  // 本文の h2 を飛ばし飛ばしに使い、関連記事の直後は末尾と隣り合うので使わない。
   const startAt = firstBuy >= 0 ? 0 : 2;
-  for (let i = startAt; i < heads.length; i += 2) points.push(heads[i]);
-  points.push(articleEnd);
-  const unique = [...new Set(points)].sort((a, b) => a - b);
+  const h2Points = (stride) => {
+    const points = [];
+    for (let i = startAt; i < heads.length; i += stride) points.push(heads[i]);
+    points.push(articleEnd);
+    return [...new Set(points)].sort((a, b) => a - b);
+  };
+  const relatedItems = (() => {
+    const bounds = relatedListBounds(html);
+    if (!bounds) return 0;
+    return listItems(html.slice(bounds.innerStart, bounds.ulEnd)).length;
+  })();
+  const relatedCap = splitCapacity(relatedItems, 2) + (html.includes('<section class="related">') ? 1 : 0);
+  // 本文の h2 を飛ばし飛ばしに使い、足りなければ間隔を詰める。関連記事の直後は末尾と隣り合うので使わない。
+  let unique = h2Points(2);
+  if (unique.length + relatedCap < slots.length) unique = h2Points(1);
   const placed = insertAtPoints(html, unique, slots);
   let next = placed.html;
   const rest = placed.rest;
@@ -482,8 +536,10 @@ export function placeArticleCampaigns(html, campaigns, nowMs, label = '記事') 
     const bounds = relatedListBounds(next);
     if (bounds) {
       const items = listItems(next.slice(bounds.innerStart, bounds.ulEnd));
-      if (items.length > 1) {
-        const rebuilt = rebuildSplitList(bounds.ulOpen, items, 2, rest);
+      if (items.length > 1 && splitCapacity(items.length, 2) > 0) {
+        const relatedChunk =
+          splitCapacity(items.length, 2) >= rest.length ? 2 : chooseChunkSize(items.length, rest.length, 2);
+        const rebuilt = rebuildSplitList(bounds.ulOpen, items, relatedChunk, rest);
         next = next.slice(0, bounds.ulAt) + rebuilt.html + next.slice(bounds.ulEnd + 5);
         rest.splice(0, rebuilt.used);
       }

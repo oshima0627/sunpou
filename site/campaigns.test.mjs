@@ -29,9 +29,9 @@ const URLS = [
   'https://www.amazon.co.jp/b?node=203868063051&tag=sunpou-22',
 ];
 
-test('本番データはKindle4件にAudibleとMusicとインプレスとダッシュエックスとカドカワとAudibleスタンダードを足し、tagと条件を満たす', () => {
+test('本番データはKindle4件にAudibleとMusicとインプレスとダッシュエックスとカドカワとAudibleスタンダードと講談社とマンガ週末を足し、tagと条件を満たす', () => {
   const campaigns = loadCampaigns(raw, site.associateTag);
-  assert.equal(campaigns.length, 8);
+  assert.equal(campaigns.length, 10);
   const c = campaigns[0];
   assert.equal(c.id, 'kindle-bfcm-2026');
   assert.equal(c.endAt, END);
@@ -151,6 +151,40 @@ test('本番データはKindle4件にAudibleとMusicとインプレスとダッ�
   assert.equal(fragment.includes('インプレスグループ年末年始大感謝祭 第3弾のご案内'), true);
   assert.equal(fragment.includes('対象タイトルが199円均一'), true);
   assert.equal(fragment.includes('割引率は2026年12月14日（月）時点のKindleストア価格が基準'), true);
+  const kodansha = campaigns.find((x) => x.id === 'kodansha-newyear-111-2027');
+  const manga = campaigns.find((x) => x.id === 'amazon-manga-weekend-2027-01-01');
+  assert.equal(kodansha.startAt, '2027-01-01T00:00:00+09:00');
+  assert.equal(kodansha.endAt, '2027-01-14T23:59:59+09:00');
+  assert.equal(deadlineNeedle(kodansha.endAt), '2027年1月14日（木）23:59');
+  assert.equal(kodansha.badge, 'PR');
+  assert.equal(kodansha.kicker, '期間限定');
+  assert.equal(kodansha.highlight, '対象 111円均一');
+  assert.equal(kodansha.ctaLabel, 'キャンペーンを見る →');
+  assert.equal(kodansha.title, '講談社 冬のビッグセール 新春初売り111円セールのご案内');
+  assert.equal(kodansha.until, '2027年1月14日（木）23:59まで');
+  assert.equal(kodansha.items[0].label, 'Kindle本 対象タイトルが111円均一');
+  assert.equal(kodansha.items[0].href, 'https://www.amazon.co.jp/b?node=223601897051&tag=sunpou-22');
+  assert.equal(new URL(kodansha.items[0].href).searchParams.get('tag'), 'sunpou-22');
+  assert.equal(kodansha.items[0].note, '2027年1月14日（木）23:59まで。対象は公式ページ掲載タイトルのみ。割引率は2026年12月18日（金）時点のKindleストア価格が基準。');
+  assert.equal(shortUntil(kodansha.endAt), '1/14まで');
+  assert.equal(manga.startAt, '2027-01-01T00:00:00+09:00');
+  assert.equal(manga.endAt, '2027-01-03T23:59:59+09:00');
+  assert.equal(deadlineNeedle(manga.endAt), '2027年1月3日（日）23:59');
+  assert.equal(manga.badge, 'PR');
+  assert.equal(manga.kicker, '期間限定');
+  assert.equal(manga.highlight, '秋田書店 50%ポイント還元ほか');
+  assert.equal(manga.ctaLabel, 'キャンペーンを見る →');
+  assert.equal(manga.title, 'Amazonマンガ毎週末セール1月のご案内');
+  assert.equal(manga.until, '2027年1月3日（日）23:59まで');
+  assert.equal(manga.items[0].label, '対象Kindleマンガ ポイント還元（秋田書店50%還元ほか）');
+  assert.equal(manga.items[0].href, 'https://www.amazon.co.jp/amz-books/book-deals/?_encoding=UTF8&node=220210079051&navNode=220210079051&tag=sunpou-22');
+  assert.equal(new URL(manga.items[0].href).searchParams.get('tag'), 'sunpou-22');
+  assert.equal(manga.items[0].note, '2027年1月3日（日）23:59まで。対象は公式ページ記載のタイトルのみ。付与ポイントは期間限定ポイント（付与月の翌月末まで有効）。');
+  assert.equal(shortUntil(manga.endAt), '1/3まで');
+  assert.equal(fragment.includes('kodansha-newyear-111-2027'), true);
+  assert.equal(fragment.includes('amazon-manga-weekend-2027-01-01'), true);
+  assert.equal(fragment.includes('対象 111円均一'), true);
+  assert.equal(fragment.includes('秋田書店 50%ポイント還元ほか'), true);
   const liveDec25 = renderCampaignFragment(campaigns, Date.parse('2026-12-25T12:00:00+09:00'));
   assert.equal(liveDec25.includes('audible-premium-2026'), false);
   assert.equal(liveDec25.includes('3か月 月額99円（500円分ギフト付き）'), false);
@@ -160,7 +194,9 @@ test('本番データはKindle4件にAudibleとMusicとインプレスとダッ�
   assert.equal(liveDec25.includes('shueisha-dashx-12th-2026'), true);
   assert.equal(liveDec25.includes('kadokawa-newyear-2027-1'), true);
   assert.equal(liveDec25.includes('audible-standard-2026'), true);
-  assert.equal((liveDec25.match(/data-campaign="/g) || []).length, 6);
+  assert.equal(liveDec25.includes('kodansha-newyear-111-2027'), true);
+  assert.equal(liveDec25.includes('amazon-manga-weekend-2027-01-01'), true);
+  assert.equal((liveDec25.match(/data-campaign="/g) || []).length, 8);
   const liveDec28 = renderCampaignFragment(campaigns, Date.parse('2026-12-28T12:00:00+09:00'));
   assert.equal(liveDec28.includes('impress-yearend-sale-2-2026'), false);
   assert.equal(liveDec28.includes('対象タイトルが499円均一'), false);
@@ -169,8 +205,19 @@ test('本番データはKindle4件にAudibleとMusicとインプレスとダッ�
   assert.equal(liveDec28.includes('shueisha-dashx-12th-2026'), true);
   assert.equal(liveDec28.includes('kadokawa-newyear-2027-1'), true);
   assert.equal(liveDec28.includes('audible-standard-2026'), true);
+  assert.equal(liveDec28.includes('kodansha-newyear-111-2027'), true);
+  assert.equal(liveDec28.includes('amazon-manga-weekend-2027-01-01'), true);
   assert.equal(liveDec28.includes('audible-premium-2026'), false);
-  assert.equal((liveDec28.match(/data-campaign="/g) || []).length, 5);
+  assert.equal((liveDec28.match(/data-campaign="/g) || []).length, 7);
+  const liveJan1 = renderCampaignFragment(campaigns, Date.parse('2027-01-01T12:00:00+09:00'));
+  assert.equal(liveJan1.includes('music-unlimited-2026'), true);
+  assert.equal(liveJan1.includes('shueisha-dashx-12th-2026'), true);
+  assert.equal(liveJan1.includes('kadokawa-newyear-2027-1'), true);
+  assert.equal(liveJan1.includes('audible-standard-2026'), true);
+  assert.equal(liveJan1.includes('impress-yearend-sale-3-2026'), true);
+  assert.equal(liveJan1.includes('kodansha-newyear-111-2027'), true);
+  assert.equal(liveJan1.includes('amazon-manga-weekend-2027-01-01'), true);
+  assert.equal((liveJan1.match(/data-campaign="/g) || []).length, 7);
   assert.equal(fragment.includes('誰でも'), false);
   assert.equal(fragment.includes('30日間無料体験とは併用できません'), true);
   assert.equal(fragment.includes('月額1,500円の自動更新'), true);
@@ -200,6 +247,7 @@ test('キャンペーンごとに終わり、全部終わると枠ごと消え�
   const dec27 = Date.parse('2026-12-27T23:59:59+09:00');
   const dec28 = Date.parse('2026-12-28T00:00:00+09:00');
   const dec25 = Date.parse('2026-12-25T00:00:00+09:00');
+  const jan1start = Date.parse('2027-01-01T00:00:00+09:00');
   const jan3 = Date.parse('2027-01-03T23:59:59+09:00');
   const jan4start = Date.parse('2027-01-04T00:00:00+09:00');
   const jan4 = Date.parse('2027-01-04T23:59:59+09:00');
@@ -208,6 +256,8 @@ test('キャンペーンごとに終わり、全部終わると枠ごと消え�
   const jan8 = Date.parse('2027-01-08T00:00:00+09:00');
   const jan11 = Date.parse('2027-01-11T23:59:59+09:00');
   const jan12 = Date.parse('2027-01-12T00:00:00+09:00');
+  const jan14 = Date.parse('2027-01-14T23:59:59+09:00');
+  const jan15 = Date.parse('2027-01-15T00:00:00+09:00');
 
   assert.equal(inWindow(campaigns[0].startAt, campaigns[0].endAt, END_MS), true);
   const atKindleEnd = applyCampaignWindow(`<main>${during}</main>`, END_MS);
@@ -291,19 +341,45 @@ test('キャンペーンごとに終わり、全部終わると枠ごと消え�
   assert.equal(builtDec28.includes('impress-yearend-sale-3-2026'), true);
   assert.equal(builtDec28.includes('music-unlimited-2026'), true);
   assert.equal(builtDec28.includes('shueisha-dashx-12th-2026'), true);
-  assert.equal((builtDec28.match(/data-campaign="/g) || []).length, 5);
+  assert.equal(builtDec28.includes('kodansha-newyear-111-2027'), true);
+  assert.equal(builtDec28.includes('amazon-manga-weekend-2027-01-01'), true);
+  assert.equal((builtDec28.match(/data-campaign="/g) || []).length, 7);
+
+  const beforeJan1 = applyCampaignWindow(`<main>${during}</main>`, Date.parse('2026-12-31T23:59:59+09:00'));
+  assert.equal(beforeJan1.includes('kodansha-newyear-111-2027'), false);
+  assert.equal(beforeJan1.includes('amazon-manga-weekend-2027-01-01'), false);
+  assert.equal(beforeJan1.includes('impress-yearend-sale-3-2026'), true);
+  assert.equal((beforeJan1.match(/data-campaign="/g) || []).length, 5);
+
+  const atJan1 = applyCampaignWindow(`<main>${during}</main>`, jan1start);
+  assert.equal(atJan1.includes('kodansha-newyear-111-2027'), true);
+  assert.equal(atJan1.includes('amazon-manga-weekend-2027-01-01'), true);
+  assert.equal(atJan1.includes('対象 111円均一'), true);
+  assert.equal(atJan1.includes('秋田書店 50%ポイント還元ほか'), true);
+  assert.equal(atJan1.includes('music-unlimited-2026'), true);
+  assert.equal(atJan1.includes('shueisha-dashx-12th-2026'), true);
+  assert.equal(atJan1.includes('kadokawa-newyear-2027-1'), true);
+  assert.equal(atJan1.includes('audible-standard-2026'), true);
+  assert.equal(atJan1.includes('impress-yearend-sale-3-2026'), true);
+  assert.equal((atJan1.match(/data-campaign="/g) || []).length, 7);
 
   const atImpress3End = applyCampaignWindow(`<main>${during}</main>`, jan3);
   assert.equal(atImpress3End.includes('impress-yearend-sale-3-2026'), true);
   assert.equal(atImpress3End.includes('対象 199円均一'), true);
+  assert.equal(atImpress3End.includes('amazon-manga-weekend-2027-01-01'), true);
   const afterImpress3 = applyCampaignWindow(`<main>${during}</main>`, jan4start);
   assert.equal(afterImpress3.includes('impress-yearend-sale-3-2026'), false);
   assert.equal(afterImpress3.includes('対象タイトルが199円均一'), false);
+  assert.equal(afterImpress3.includes('amazon-manga-weekend-2027-01-01'), false);
+  assert.equal(afterImpress3.includes('対象Kindleマンガ ポイント還元（秋田書店50%還元ほか）'), false);
   assert.equal(afterImpress3.includes('music-unlimited-2026'), true);
   assert.equal(afterImpress3.includes('shueisha-dashx-12th-2026'), true);
+  assert.equal(afterImpress3.includes('kodansha-newyear-111-2027'), true);
   const builtJan4 = renderCampaignFragment(campaigns, jan4start);
   assert.equal(builtJan4.includes('impress-yearend-sale-3-2026'), false);
+  assert.equal(builtJan4.includes('amazon-manga-weekend-2027-01-01'), false);
   assert.equal(builtJan4.includes('music-unlimited-2026'), true);
+  assert.equal(builtJan4.includes('kodansha-newyear-111-2027'), true);
 
   const atDashxEnd = applyCampaignWindow(`<main>${during}</main>`, jan4);
   assert.equal(atDashxEnd.includes('shueisha-dashx-12th-2026'), true);
@@ -322,6 +398,8 @@ test('キャンペーンごとに終わり、全部終わると枠ごと消え�
   assert.equal(builtJan5.includes('audible-standard-2026'), false);
   assert.equal(builtJan5.includes('kadokawa-newyear-2027-1'), true);
   assert.equal(builtJan5.includes('music-unlimited-2026'), true);
+  assert.equal(builtJan5.includes('kodansha-newyear-111-2027'), true);
+  assert.equal(builtJan5.includes('amazon-manga-weekend-2027-01-01'), false);
 
   const atKadokawaEnd = applyCampaignWindow(`<main>${during}</main>`, jan7);
   assert.equal(atKadokawaEnd.includes('kadokawa-newyear-2027-1'), true);
@@ -330,25 +408,38 @@ test('キャンペーンごとに終わり、全部終わると枠ごと消え�
   assert.equal(afterKadokawa.includes('kadokawa-newyear-2027-1'), false);
   assert.equal(afterKadokawa.includes('最大80％割引'), false);
   assert.equal(afterKadokawa.includes('music-unlimited-2026'), true);
+  assert.equal(afterKadokawa.includes('kodansha-newyear-111-2027'), true);
   const builtJan8 = renderCampaignFragment(campaigns, jan8);
   assert.equal(builtJan8.includes('kadokawa-newyear-2027-1'), false);
   assert.equal(builtJan8.includes('music-unlimited-2026'), true);
+  assert.equal(builtJan8.includes('kodansha-newyear-111-2027'), true);
 
   const atMusicEnd = applyCampaignWindow(`<main>${during}</main>`, jan11);
   assert.equal(atMusicEnd.includes('music-unlimited-2026'), true);
+  assert.equal(atMusicEnd.includes('kodansha-newyear-111-2027'), true);
   assert.equal(atMusicEnd.includes('impress-yearend-sale-2-2026'), false);
   assert.equal(atMusicEnd.includes('impress-yearend-sale-3-2026'), false);
+  assert.equal(atMusicEnd.includes('amazon-manga-weekend-2027-01-01'), false);
   assert.equal(atMusicEnd.includes('shueisha-dashx-12th-2026'), false);
   assert.equal(atMusicEnd.includes('kadokawa-newyear-2027-1'), false);
   assert.equal(atMusicEnd.includes('audible-standard-2026'), false);
   assert.equal(atMusicEnd.includes('audible-premium-2026'), false);
-  const afterAll = applyCampaignWindow(`<main>${during}</main>`, jan12);
+  const afterMusic = applyCampaignWindow(`<main>${during}</main>`, jan12);
+  assert.equal(afterMusic.includes('music-unlimited-2026'), false);
+  assert.equal(afterMusic.includes('kodansha-newyear-111-2027'), true);
+  assert.equal(afterMusic.includes('対象 111円均一'), true);
+  const builtJan12 = renderCampaignFragment(campaigns, jan12);
+  assert.equal(builtJan12.includes('music-unlimited-2026'), false);
+  assert.equal(builtJan12.includes('kodansha-newyear-111-2027'), true);
+  const atKodanshaEnd = applyCampaignWindow(`<main>${during}</main>`, jan14);
+  assert.equal(atKodanshaEnd.includes('kodansha-newyear-111-2027'), true);
+  const afterAll = applyCampaignWindow(`<main>${during}</main>`, jan15);
   assert.equal(afterAll.includes('<!--campaign-->'), false);
   assert.equal(afterAll.includes('data-campaign'), false);
   assert.equal(afterAll.includes('data-campaign-style'), false);
   assert.equal(afterAll.includes('data-campaign-clock'), false);
   assert.equal(afterAll.includes('sunpou-22'), false);
-  assert.equal(renderCampaignFragment(campaigns, jan12), '');
+  assert.equal(renderCampaignFragment(campaigns, jan15), '');
 });
 
 test('開始前のビルドには残るが、配信ではそのキャンペーンだけ出さない', () => {
@@ -410,6 +501,20 @@ test('開始前のビルドには残るが、配信ではそのキャンペー�
   assert.equal(servedBeforeImpress3.includes('impress-yearend-sale-3-2026'), false);
   assert.equal(servedBeforeImpress3.includes('impress-yearend-sale-2-2026'), true);
   assert.equal(servedBeforeImpress3.includes('music-unlimited-2026'), true);
+
+  const kodansha = campaigns.find((x) => x.id === 'kodansha-newyear-111-2027');
+  const manga = campaigns.find((x) => x.id === 'amazon-manga-weekend-2027-01-01');
+  const beforeJan1 = Date.parse('2026-12-31T23:59:59+09:00');
+  const jan1Fragment = renderCampaignFragment(campaigns, beforeJan1);
+  assert.equal(jan1Fragment.includes('kodansha-newyear-111-2027'), true);
+  assert.equal(jan1Fragment.includes('amazon-manga-weekend-2027-01-01'), true);
+  assert.equal(inWindow(kodansha.startAt, kodansha.endAt, beforeJan1), false);
+  assert.equal(inWindow(manga.startAt, manga.endAt, beforeJan1), false);
+  const servedBeforeJan1 = applyCampaignWindow(`<main>${jan1Fragment}</main>`, beforeJan1);
+  assert.equal(servedBeforeJan1.includes('kodansha-newyear-111-2027'), false);
+  assert.equal(servedBeforeJan1.includes('amazon-manga-weekend-2027-01-01'), false);
+  assert.equal(servedBeforeJan1.includes('impress-yearend-sale-3-2026'), true);
+  assert.equal(servedBeforeJan1.includes('music-unlimited-2026'), true);
 });
 
 test('別タグや価格つき端末セールはビルドが落とす', () => {
@@ -462,7 +567,7 @@ function assertNoConsecutiveCampaigns(html) {
 
 test('トップは PR を用途チップと新着のあいだに散らし、件数が変わっても連続しない', () => {
   const campaigns = loadCampaigns(raw, site.associateTag);
-  const now = Date.parse('2026-12-28T12:00:00+09:00');
+  const now = Date.parse('2027-01-01T12:00:00+09:00');
   const items = Array.from({ length: 8 }, (_, i) => `<li>記事${i + 1}</li>`).join('');
   const rest = Array.from({ length: 6 }, (_, i) => `<li>残り${i + 1}</li>`).join('');
   const home =
@@ -483,40 +588,60 @@ test('トップは PR を用途チップと新着のあいだに散らし、件�
     'kadokawa-newyear-2027-1',
     'audible-standard-2026',
     'impress-yearend-sale-3-2026',
+    'kodansha-newyear-111-2027',
+    'amazon-manga-weekend-2027-01-01',
   ]);
   assert.equal(placed.includes('<!--campaign-slot-->'), false);
   assert.equal(placed.includes('audible-premium-2026'), false);
   assert.equal(placed.includes('impress-yearend-sale-2-2026'), false);
   assert.equal(placed.indexOf('用途から逆引き') < placed.indexOf('music-unlimited-2026'), true);
   assert.equal(placed.indexOf('music-unlimited-2026') < placed.indexOf('記事1'), true);
-  assert.equal(placed.indexOf('記事3') < placed.indexOf('shueisha-dashx-12th-2026'), true);
-  assert.equal(placed.indexOf('shueisha-dashx-12th-2026') < placed.indexOf('記事4'), true);
-  assert.equal(placed.indexOf('記事6') < placed.indexOf('kadokawa-newyear-2027-1'), true);
-  assert.equal(placed.indexOf('kadokawa-newyear-2027-1') < placed.indexOf('記事7'), true);
-  assert.equal(placed.indexOf('audible-standard-2026') < placed.indexOf('article-more'), true);
-  assert.equal(placed.indexOf('</details>', placed.indexOf('article-more')) < placed.indexOf('impress-yearend-sale-3-2026'), true);
+  assert.equal(placed.indexOf('記事2') < placed.indexOf('shueisha-dashx-12th-2026'), true);
+  assert.equal(placed.indexOf('shueisha-dashx-12th-2026') < placed.indexOf('記事3'), true);
+  assert.equal(placed.indexOf('記事4') < placed.indexOf('kadokawa-newyear-2027-1'), true);
+  assert.equal(placed.indexOf('kadokawa-newyear-2027-1') < placed.indexOf('記事5'), true);
+  assert.equal(placed.indexOf('記事6') < placed.indexOf('audible-standard-2026'), true);
+  assert.equal(placed.indexOf('audible-standard-2026') < placed.indexOf('記事7'), true);
+  assert.equal(placed.indexOf('impress-yearend-sale-3-2026') < placed.indexOf('article-more'), true);
+  assert.equal(placed.indexOf('</details>', placed.indexOf('article-more')) < placed.indexOf('kodansha-newyear-111-2027'), true);
+  assert.equal(placed.indexOf('方針') < placed.indexOf('amazon-manga-weekend-2027-01-01'), true);
   assert.equal(placed.includes('1/4まで'), true);
   assert.equal(placed.includes('対象 199円均一'), true);
+  assert.equal(placed.includes('対象 111円均一'), true);
+  assert.equal(placed.includes('秋田書店 50%ポイント還元ほか'), true);
   assert.equal(placed.includes('class="campaign__badge">PR'), true);
   assert.equal(placed.includes('キャンペーンを見る →'), true);
   assertNoConsecutiveCampaigns(placed);
-  assert.equal((placed.match(/tag=sunpou-22/g) || []).length >= 5, true);
+  assert.equal((placed.match(/tag=sunpou-22/g) || []).length >= 7, true);
+  assert.equal(placed.includes('<details class="article-more">'), true);
+  assert.equal(placed.slice(placed.indexOf('<details class="article-more">'), placed.indexOf('</details>')).includes('data-campaign'), false);
 
-  const afterImpress = applyCampaignWindow(placed, Date.parse('2026-12-28T00:00:00+09:00'));
-  assert.equal(afterImpress.includes('impress-yearend-sale-2-2026'), false);
-  assert.equal(afterImpress.includes('impress-yearend-sale-3-2026'), true);
-  assert.equal(afterImpress.includes('audible-premium-2026'), false);
-  assert.equal(afterImpress.includes('music-unlimited-2026'), true);
-  assert.equal(afterImpress.includes('kadokawa-newyear-2027-1'), true);
-  assert.equal(afterImpress.includes('audible-standard-2026'), true);
-  assertNoConsecutiveCampaigns(afterImpress);
-  assert.equal(afterImpress.includes('記事1'), true);
+  const atJan1 = applyCampaignWindow(placed, Date.parse('2027-01-01T00:00:00+09:00'));
+  assert.equal(atJan1.includes('kodansha-newyear-111-2027'), true);
+  assert.equal(atJan1.includes('amazon-manga-weekend-2027-01-01'), true);
+  assert.equal(atJan1.includes('impress-yearend-sale-3-2026'), true);
+  assert.equal((atJan1.match(/data-campaign="/g) || []).length, 7);
+  assertNoConsecutiveCampaigns(atJan1);
+  assert.equal(atJan1.includes('記事1'), true);
+
+  const beforeJan1 = applyCampaignWindow(placed, Date.parse('2026-12-31T23:59:59+09:00'));
+  assert.equal(beforeJan1.includes('kodansha-newyear-111-2027'), false);
+  assert.equal(beforeJan1.includes('amazon-manga-weekend-2027-01-01'), false);
+  assert.equal(beforeJan1.includes('impress-yearend-sale-3-2026'), true);
+  assertNoConsecutiveCampaigns(beforeJan1);
+
+  const live = campaigns.filter((c) => Date.parse(c.endAt) >= now);
+  for (let n = 1; n <= live.length; n++) {
+    const subset = placeHomeCampaigns(home, live.slice(0, n), now);
+    assert.equal(campaignIds(subset).length, n);
+    assertNoConsecutiveCampaigns(subset);
+  }
 
   const one = placeHomeCampaigns(home, campaigns.filter((c) => c.id === 'music-unlimited-2026'), now);
   assert.deepEqual(campaignIds(one), ['music-unlimited-2026']);
   assert.equal(one.includes('<ul class="article-list article-list--compact"><li>記事1</li>'), true);
 
-  const none = placeHomeCampaigns(home, campaigns, Date.parse('2027-01-12T00:00:00+09:00'));
+  const none = placeHomeCampaigns(home, campaigns, Date.parse('2027-01-15T00:00:00+09:00'));
   assert.equal(none.includes('data-campaign'), false);
   assert.equal(none.includes('<!--campaign-slot-->'), false);
   assert.equal(none.includes('記事1'), true);
@@ -524,7 +649,7 @@ test('トップは PR を用途チップと新着のあいだに散らし、件�
 
 test('記事は PR を本文と関連記事のあいだに散らし、1件なら末尾、Worker 除去後も連続しない', () => {
   const campaigns = loadCampaigns(raw, site.associateTag);
-  const now = Date.parse('2026-12-28T12:00:00+09:00');
+  const now = Date.parse('2027-01-01T12:00:00+09:00');
   const article =
     '<main><article class="post">' +
     '<h2>冒頭</h2><p>本文A</p>' +
@@ -537,7 +662,7 @@ test('記事は PR を本文と関連記事のあいだに散らし、1件なら
     '<h2>出典</h2><p>本文H</p>' +
     '<aside class="bounty" aria-label="PR"><p>Audible と Music の紹介</p></aside>' +
     '<div class="share">シェア</div>' +
-    '<section class="related"><h2 class="related__title">関連記事</h2><ul class="related__list"><li>関連1</li><li>関連2</li></ul></section>' +
+    '<section class="related"><h2 class="related__title">関連記事</h2><ul class="related__list"><li>関連1</li><li>関連2</li><li>関連3</li><li>関連4</li><li>関連5</li></ul></section>' +
     '</article></main>';
   const placed = placeArticleCampaigns(article, campaigns, now, '記事');
   assert.deepEqual(campaignIds(placed), [
@@ -545,14 +670,18 @@ test('記事は PR を本文と関連記事のあいだに散らし、1件なら
     'shueisha-dashx-12th-2026',
     'kadokawa-newyear-2027-1',
     'impress-yearend-sale-3-2026',
+    'kodansha-newyear-111-2027',
+    'amazon-manga-weekend-2027-01-01',
     'audible-standard-2026',
   ]);
   assert.equal(placed.includes('audible-premium-2026'), false);
   assert.equal(placed.includes('impress-yearend-sale-2-2026'), false);
   assert.equal(placed.indexOf('本文B') < placed.indexOf('music-unlimited-2026'), true);
   assert.equal(placed.indexOf('music-unlimited-2026') < placed.indexOf('想定'), true);
-  assert.equal(placed.indexOf('関連記事') < placed.indexOf('audible-standard-2026'), true);
+  assert.equal(placed.indexOf('関連記事') < placed.indexOf('impress-yearend-sale-3-2026'), true);
+  assert.equal(placed.indexOf('関連5') < placed.indexOf('audible-standard-2026'), true);
   assert.equal(placed.includes('対象 199円均一'), true);
+  assert.equal(placed.includes('対象 111円均一'), true);
   assert.equal(placed.includes('class="campaign__cta"'), true);
   assertNoConsecutiveCampaigns(placed);
   const bountyAt = placed.indexOf('class="bounty"');
@@ -564,12 +693,25 @@ test('記事は PR を本文と関連記事のあいだに散らし、1件なら
     assert.equal(betweenBountyAndNext.includes('シェア') || betweenBountyAndNext.includes('関連'), true);
   }
 
-  const afterImpress = applyCampaignWindow(placed, Date.parse('2026-12-28T00:00:00+09:00'));
-  assert.equal(afterImpress.includes('impress-yearend-sale-2-2026'), false);
-  assert.equal(afterImpress.includes('impress-yearend-sale-3-2026'), true);
-  assert.equal(afterImpress.includes('audible-premium-2026'), false);
-  assertNoConsecutiveCampaigns(afterImpress);
-  assert.equal(afterImpress.includes('class="bounty"'), true);
+  const atJan1 = applyCampaignWindow(placed, Date.parse('2027-01-01T00:00:00+09:00'));
+  assert.equal(atJan1.includes('kodansha-newyear-111-2027'), true);
+  assert.equal(atJan1.includes('amazon-manga-weekend-2027-01-01'), true);
+  assert.equal(atJan1.includes('impress-yearend-sale-3-2026'), true);
+  assert.equal((atJan1.match(/data-campaign="/g) || []).length, 7);
+  assertNoConsecutiveCampaigns(atJan1);
+  assert.equal(atJan1.includes('class="bounty"'), true);
+
+  const beforeJan1 = applyCampaignWindow(placed, Date.parse('2026-12-31T23:59:59+09:00'));
+  assert.equal(beforeJan1.includes('kodansha-newyear-111-2027'), false);
+  assert.equal(beforeJan1.includes('amazon-manga-weekend-2027-01-01'), false);
+  assertNoConsecutiveCampaigns(beforeJan1);
+
+  const live = campaigns.filter((c) => Date.parse(c.endAt) >= now);
+  for (let n = 1; n <= live.length; n++) {
+    const subset = placeArticleCampaigns(article, live.slice(0, n), now, '記事');
+    assert.equal(campaignIds(subset).length, n);
+    assertNoConsecutiveCampaigns(subset);
+  }
 
   const one = placeArticleCampaigns(article, campaigns.filter((c) => c.id === 'music-unlimited-2026'), now, '記事');
   assert.deepEqual(campaignIds(one), ['music-unlimited-2026']);
