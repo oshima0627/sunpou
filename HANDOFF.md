@@ -1,6 +1,6 @@
 # HANDOFF
 
-最終更新: **2026-12-28**（記事58 `/washer/drum-detergent-shelf-fit/` を追加。期間限定キャンペーンは同日時点で5件。§2の測定は 2026-09-07 のまま）（このファイルだけ読めば再開できる状態を保つ。**継ぎ足さず書き直す。履歴は git log。**）
+最終更新: **2026-12-31**（記事59 `/camp-chair/table-burner-fit/` を追加。期間限定キャンペーンは同日時点で5件。§2の測定は 2026-09-07 のまま）（このファイルだけ読めば再開できる状態を保つ。**継ぎ足さず書き直す。履歴は git log。**）
 
 ---
 
@@ -14,21 +14,23 @@ Amazon の商品比較サイト「**寸法帳**」の運営。
 | 公開URL | **https://sunpou.nexeed-lab.com/** |
 | リポジトリ | `github.com/oshima0627/sunpou`（**`main` が本番**。push すると Cloudflare Workers Builds がデプロイ） |
 | ソース | `site/`（Root directory は `/site`） |
-| 記事 | **59本**。最新は **記事58 `/washer/drum-detergent-shelf-fit/`（2026-12-28）** |
+| 記事 | **60本**。最新は **記事59 `/camp-chair/table-burner-fit/`（2026-12-31）** |
 | 運営者 | 大島 直孝 / info@nexeed-lab.com |
 | X | **@sunpou_lab** |
 
 ### いまの作業
 
-記事58を追加した。ドラム式の洗剤ふたを開けるために公式が求める高さを、想定の棚下1200／1250／1300／1350mmと比べる。現行10機種。1200mmは2機種、1250mmは5機種、1300mmは9機種。NA-LX129FLは1338mmで、1300mmに38mm足りない。
+記事59を追加した。ローテーブル15台の天板の2辺に、ツーバーナー6台の使用時2辺を当てる。90通りのうち載るのは76通り。413Hが載るのは9台。ライダーズテーブルRXはツーバーナー6台がどれも載らない。
 
-出典と未検証は `docs/article-58-washer-drum-detergent-shelf-fit.md`。
+第1候補の座面高×天板高は記事45、第2候補のポータブル電源×荷室は記事49と重なるので不採用。
+
+出典と未検証は `docs/article-59-camp-table-burner-fit.md`。
 
 ### 期間限定キャンペーン
 
 データは `site/content/campaigns.json`。`endAt` を過ぎた枠だけ消える。
 
-2026-12-28 時点で表示するのは次の5件。
+2026-12-31 時点で表示するのは次の5件。
 
 | id | 終了 | リンク |
 |---|---|---|
@@ -69,7 +71,7 @@ Amazon の商品比較サイト「**寸法帳**」の運営。
 ## 3. 次にやること
 
 1. **測定**（`/measure`）
-2. 記事58の次候補: 東芝 Q のmmが記号つきで読めるか、日立 BD-CG80P のふた全開、冷蔵庫の「開けたあとに残る通路」
+2. 記事59の次候補: テント・寝袋・マットの収納サイズと荷室、プリムス公式が戻ったらツーバーナー3機種の使用時2辺、NX/120の特徴文90cmが仕様の120cmに直るか
 3. インプレス第3弾は 2027-01-03 23:59 で終わる。終了後の表示落ちを確認する
 
 ## 4. 判断待ち
@@ -96,11 +98,12 @@ Amazon の商品比較サイト「**寸法帳**」の運営。
 - トップの5件目以降の PR を、閉じた `details.article-more` の中に置かない
 - 図版の配列名は記事ごとに分ける。`MAT_BARS` はテント記事が使っている
 - パナソニックのドラムは、早見表の洗剤ふた開け時高さより、設置ページの「本体高さ＋上方」のほうが大きい。棚下の主判定は後者
+- NX/120 の商品ページ特徴文は天板90×60cm。仕様とニュースリリースは120×60cm。記事59の計算は1200×600mm
 
 ```bash
 cd site && npm run build && npm test
 python3 tools/check-link-position.py
-python3 tools/check-article-58.py
+python3 tools/check-article-59.py
 ```
 
 ## 6. 地図
@@ -112,6 +115,6 @@ python3 tools/check-article-58.py
 | `site/ui-plan-a.mjs` | 案Aのトップ・結論カード・製品カード・検索索引 |
 | `site/public/plan-a.css` | 案Aの見た目 |
 | `site/public/search.js` | サイト内検索 |
-| `docs/article-58-washer-drum-detergent-shelf-fit.md` | 最新記事の出典・検算・未検証 |
+| `docs/article-59-camp-table-burner-fit.md` | 最新記事の出典・検算・未検証 |
 | `specs/article-contract.md` | 公開の二値基準 |
 | `site/README.md` | 実装とキャンペーンの手順 |

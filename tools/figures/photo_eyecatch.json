@@ -1,4 +1,17 @@
 {
+ "camp-chair-table-burner-fit": {
+  "kicker": "ローテーブルの天板",
+  "lines": [
+   "413Hが載るのは",
+   "9台"
+  ],
+  "band": [
+   640,
+   390,
+   1170,
+   600
+  ]
+ },
  "washer-drum-detergent-shelf-fit": {
   "kicker": "ドラムの洗剤ふた",
   "lines": [
