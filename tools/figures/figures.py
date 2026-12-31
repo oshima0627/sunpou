@@ -1970,6 +1970,16 @@ CARGO_MAT_BARS = [
     ("最短でも最小1785", 15),
 ]
 
+TABLE_413H_BARS = [
+    # テーブル, 413Hの短い辺460mmまたは長い辺が出るmm
+    ("焚き火L 450", 10),
+    ("パズルミニ 400", 60),
+    ("ソロリ 400", 60),
+    ("ロゴス6040", 70),
+    ("焚き火 350", 120),
+    ("ライダーズ 330", 230),
+]
+
 
 def washer_drum_detergent_shelf_fit_eyecatch(f):
     """棚下1250mmで洗剤ふたの高さが足りるのは5機種。NA-LX129FLは88mm足りない。"""
@@ -2001,6 +2011,22 @@ def washer_faucet_height_fit_eyecatch(f):
         f.text(x0 + n * sc + 12, y + 18, 180, 28, f"{n}mm足りない", 18, NAVY, bold=True)
 
     f.footer("棒は公式の不要高さから、水栓1200mmを引いた不足です。")
+
+
+def camp_chair_table_burner_fit_eyecatch(f):
+    """413Hが載るのは9台。焚き火テーブルラージは10mm、奥行400mmは60mm出る。"""
+    f.header("413Hが載るのは9台",
+             "ラージは10mm出る。奥行400mmは60mm出る",
+             key="9", key_label="413Hが載る", key_unit="台")
+
+    x0, sc, top, rh = 460, 1.6, 168, 56
+    ys = f.rows(len(TABLE_413H_BARS), top=top, rh=rh, highlight=0)
+    for (name, n), y in zip(TABLE_413H_BARS, ys):
+        f.bar(x0, y + 16, n * sc, 18, WARNB, WARN, NAVY, 2, radius=0.3)
+        f.text(58, y + 12, 380, 24, name, 17, INK, bold=True)
+        f.text(x0 + n * sc + 12, y + 12, 180, 24, f"{n}mm出る", 17, NAVY, bold=True)
+
+    f.footer("棒は413Hの使用時サイズが、天板の辺から出る長さです。")
 
 
 def camp_mat_cargo_fit_eyecatch(f):
@@ -2053,6 +2079,7 @@ def sleeping_bag_height_limit_fit_eyecatch(f):
 
 
 ORDER = [
+    "camp-chair-table-burner-fit-eyecatch",
     "washer-drum-detergent-shelf-fit-eyecatch",
     "camp-mat-cargo-fit-eyecatch",
     "washer-faucet-height-fit-eyecatch",
@@ -2127,6 +2154,7 @@ ORDER = [
 ]
 
 FIGURES = {
+    "camp-chair-table-burner-fit-eyecatch": camp_chair_table_burner_fit_eyecatch,
     "washer-drum-detergent-shelf-fit-eyecatch": washer_drum_detergent_shelf_fit_eyecatch,
     "camp-mat-cargo-fit-eyecatch": camp_mat_cargo_fit_eyecatch,
     "washer-faucet-height-fit-eyecatch": washer_faucet_height_fit_eyecatch,
