@@ -96,6 +96,21 @@ test('講談社111円セールは開始ちょうどから終了ちょうどま�
   assert.equal(includeAtBuild(end, after), false);
 });
 
+test('BOMBデジタル写真集セールは開始ちょうどから終了ちょうどまで', () => {
+  const start = '2026-12-25T00:00:00+09:00';
+  const end = '2027-01-07T23:59:59+09:00';
+  const endMs = Date.parse(end);
+  const after = Date.parse('2027-01-08T00:00:00+09:00');
+  assert.equal(inWindow(start, end, Date.parse(start) - 1), false);
+  assert.equal(inWindow(start, end, Date.parse(start)), true);
+  assert.equal(inWindow(start, end, endMs), true);
+  assert.equal(inWindow(start, end, endMs + 1), false);
+  assert.equal(inWindow(start, end, after), false);
+  assert.equal(after - endMs, 1000);
+  assert.equal(includeAtBuild(end, endMs), true);
+  assert.equal(includeAtBuild(end, after), false);
+});
+
 test('Amazonマンガ毎週末セール1月は開始ちょうどから終了ちょうどまで', () => {
   const start = '2027-01-01T00:00:00+09:00';
   const end = '2027-01-03T23:59:59+09:00';
